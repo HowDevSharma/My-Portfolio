@@ -52,7 +52,7 @@ function BlockView({ block, accent, wide }: { block: Block; accent: Accent; wide
   }
 }
 
-/** Renders case-study and journal sections from content data. */
+/** Renders case-study sections from content data. */
 export function ArticleBody({
   sections,
   accent,

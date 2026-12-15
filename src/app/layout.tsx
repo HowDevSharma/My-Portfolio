@@ -1,29 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Gochi_Hand, Space_Mono, Unbounded } from "next/font/google";
+import type { ReactNode } from "react";
+import { Caveat, JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import { site } from "@/content/site";
 import { Nav } from "@/components/layout/Nav";
 import { Cursor, Preloader, SmoothScroll, preloaderScript } from "@/components/layout/chrome";
 import "./globals.css";
 
-const display = Unbounded({
+const display = Syne({
   variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: ["600", "800"],
+  weight: ["600", "700", "800"],
 });
 
-const sans = Bricolage_Grotesque({
+const sans = Plus_Jakarta_Sans({
   variable: "--font-bricolage",
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const mono = Space_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-space-mono",
   subsets: ["latin"],
   weight: ["400", "700"],
 });
 
-const hand = Gochi_Hand({
+const hand = Caveat({
   variable: "--font-gochi",
   subsets: ["latin"],
   weight: "400",
@@ -45,10 +46,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f1",
+  themeColor: "#0a0a0a",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"

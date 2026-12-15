@@ -30,7 +30,7 @@ export function CommentCard({
           <p className="mt-1 text-ink-2">{body}</p>
           {reactions ? (
             <span className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-lime-soft px-2 py-1 text-sm ring-1 ring-lime">
-              <Icon name="bird" size={14} /> {reactions}
+              <span aria-hidden="true">DS</span> {reactions}
             </span>
           ) : null}
         </div>

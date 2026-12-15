@@ -6,28 +6,28 @@
  * Every component references the named colours below — never raw hex.
  */
 @theme {
-  --color-paper: #fbf8f1;
-  --color-card: #ffffff;
-  --color-ink: #16140f;
-  --color-ink-2: #4a463d;
-  --color-ink-3: #8a8578;
-  --color-line: #e7e1d3;
-  --color-grid: rgb(22 20 15 / 0.055);
+  --color-paper: #0a0a0a;
+  --color-card: #161616;
+  --color-ink: #ededed;
+  --color-ink-2: #b0b0b0;
+  --color-ink-3: #7a7a7a;
+  --color-line: #2b2b2b;
+  --color-grid: rgb(237 237 237 / 0.055);
 
-  --color-cobalt: #3050ff;
-  --color-cobalt-soft: #d6ddff;
-  --color-lime: #c6f432;
-  --color-lime-soft: #effbc4;
-  --color-tangerine: #ff6a2b;
-  --color-tangerine-soft: #ffdecb;
-  --color-lilac: #a98bff;
-  --color-lilac-soft: #e8dfff;
-  --color-butter: #ffe98a;
+  --color-cobalt: #14b8a6;
+  --color-cobalt-soft: #123b39;
+  --color-lime: #ff6b00;
+  --color-lime-soft: #4a240d;
+  --color-tangerine: #ff8a3d;
+  --color-tangerine-soft: #4d2b18;
+  --color-lilac: #78d8cf;
+  --color-lilac-soft: #163b39;
+  --color-butter: #ffd166;
 
-  /* Darker accent shades for text on light backgrounds (WCAG AA). */
-  --color-lime-deep: #4f6a00;
-  --color-tangerine-deep: #c0410c;
-  --color-lilac-deep: #6441d4;
+  /* Muted accent shades for text on dark surfaces. */
+  --color-lime-deep: #ff9b5c;
+  --color-tangerine-deep: #ffb07a;
+  --color-lilac-deep: #9be8df;
 
   --breakpoint-xs: 30rem;
 
@@ -75,7 +75,7 @@
 :root {
   --nav-h: 3.25rem;
   --grid-size: 100px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {

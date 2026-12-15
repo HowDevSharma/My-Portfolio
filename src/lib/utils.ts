@@ -84,7 +84,7 @@ export const accentSoftColor: Record<Accent, string> = {
 
 /** Text colour that reads on top of each solid accent. */
 export const accentOnColor: Record<Accent, string> = {
-  cobalt: "#ffffff",
+  cobalt: "var(--color-ink)",
   lime: "var(--color-ink)",
   tangerine: "var(--color-ink)",
   lilac: "var(--color-ink)",

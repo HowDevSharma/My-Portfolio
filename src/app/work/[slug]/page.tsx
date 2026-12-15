@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getNextProject, getProject, projectDisclaimer, projects } from "@/content/projects";
+import { getNextProject, getProject, projects } from "@/content/projects";
 import { accents, cn, formatDate } from "@/lib/utils";
 import { Ruler } from "@/components/layout/Ruler";
 import { ContactCta, Footer } from "@/components/layout/Footer";
@@ -15,7 +15,9 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/work/[slug]">): Promise<Metadata> {
+type RouteProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata(props: RouteProps): Promise<Metadata> {
   const { slug } = await props.params;
   const project = getProject(slug);
   if (!project) return {};
@@ -25,7 +27,7 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
 const noteAccents = ["cobalt", "tangerine", "lime", "lilac"] as const;
 const noteTilt = [-3, 2.5, 2, -2.5];
 
-export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
+export default async function CaseStudyPage(props: RouteProps) {
   const { slug } = await props.params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -78,10 +80,6 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
         <div className="shell mt-20 max-w-3xl sm:mt-28">
           <ArticleBody sections={project.sections} accent={project.accent} wideImages />
-          <p className="label mt-20 flex items-start gap-2 border-t border-line pt-6 text-[11px] leading-relaxed text-ink-3">
-            <Icon name="spark" size={12} className="mt-px shrink-0" />
-            {projectDisclaimer}
-          </p>
         </div>
       </article>
 

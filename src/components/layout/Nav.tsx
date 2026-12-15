@@ -16,8 +16,8 @@ function isActive(pathname: string, href: string) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("relative grid size-8 place-items-center rounded-full bg-lime text-ink", className)}>
-      <Icon name="bird" size={20} />
+    <span className={cn("relative grid size-8 place-items-center bg-lime text-ink", className)} aria-hidden="true">
+      <span className="display text-[11px] font-extrabold tracking-[-0.12em]">DS</span>
     </span>
   );
 }

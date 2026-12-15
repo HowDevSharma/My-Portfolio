@@ -21,9 +21,6 @@ export type Project = {
   sections: Section[];
 };
 
-export const projectDisclaimer =
-  "Sample content for template purposes. Swap in your own case studies when you're ready.";
-
 export const projects: Project[] = [
   {
     slug: "cinder",

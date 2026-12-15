@@ -2,8 +2,8 @@
  * Site-wide copy and brand settings.
  *
  * This is the file to edit when you re-skin the template for a new person or
- * studio. Every page reads its words from here (or from projects.ts /
- * journal.ts), so the components never need to change for a rebrand.
+ * studio. Every page reads its words from here or from projects.ts, so the
+ * components never need to change for a rebrand.
  */
 
 import type { IconName } from "@/components/ui/Icon";
@@ -33,8 +33,6 @@ export const nav = [
   { label: "About", href: "/about", icon: "spark" },
   { label: "Work", href: "/work", icon: "folder" },
   { label: "Services", href: "/services", icon: "stack" },
-  { label: "Journal", href: "/journal", icon: "nib" },
-  { label: "Playground", href: "/playground", icon: "shapes" },
 ] as const;
 
 export const socials = [
@@ -49,10 +47,10 @@ export const greetings = ["Namaste!", "Hello!", "Sat Sri Akal!"];
 export const home = {
   hero: {
     kicker: "hi, i'm",
-    tagline: "I craft visuals, motion and interfaces that connect.",
+    tagline: "I help lean teams turn rough ideas into clear, useful visual systems.",
     notes: [
-      { text: "Now: founder at Devverse", accent: "lime" as Accent },
-      { text: "Clients in India & the US", accent: "lilac" as Accent },
+      { text: "Now: building at Devverse", accent: "lime" as Accent },
+      { text: "Design support for lean teams", accent: "lilac" as Accent },
     ],
     tags: [
       { text: "Multimedia Designer", accent: "tangerine" as Accent },
@@ -70,8 +68,8 @@ export const home = {
     // Each phrase is followed by an inline sticker: "avatar" | "knot" | "wave".
     statement: [
       { text: "I'm Dev", media: "avatar" },
-      { text: "a multimedia designer who turns ideas into visuals, motion", media: "knot" },
-      { text: "and interfaces that feel right", media: "wave" },
+      { text: "a multimedia designer who gives lean teams sharper visuals, motion", media: "knot" },
+      { text: "and interfaces that move work forward", media: "wave" },
     ],
     polaroids: [
       { src: "/images/portrait.jpg", caption: "that's me", alt: "Dev working at his desk" },
@@ -103,11 +101,11 @@ export const about = {
     label: "The long version",
     statement: home.intro.statement,
     paragraphs: [
-      "I'm a multimedia designer with experience across visual design, motion graphics, video editing, UI/UX design, branding and creative direction. I've worked with creative teams, independent projects and international clients across India and the United States.",
-      "Whether it's a set of Instagram Reels for a marketing team in San Diego, infographics for a financial agency in Houston, or user interfaces for a product company in India — I focus on making every visual clear, intentional and worth looking at twice.",
+      "I help founders and lean teams turn unfinished ideas into visual work they can use: brand systems, motion, content and interfaces with a clear job to do.",
+      "That means fewer rounds spent debating taste, faster handoffs and visuals that make the product easier to understand, trust and choose - from a Reel for a San Diego marketing team to an interface for a product company in India.",
     ],
     notes: [
-      "Right now I'm running Devverse, my independent creative studio, where I take on client work across visual design, branding, social media content, motion graphics and digital design.",
+      "I run Devverse from Meerut, partnering with founders and small teams that need a creative partner who can find the signal, make the work and keep momentum through delivery.",
       "I hold a BCA from Chaudhary Charan Singh University and a Diploma in Graphic Design & Video Editing from Arena Animation. I speak English, Hindi and Punjabi.",
     ],
     polaroid: { src: "/images/portrait-2.jpg", caption: "that's me", alt: "Dev Sharma portrait" },
@@ -188,7 +186,7 @@ export const about = {
 
 export const contactCta = {
   title: "Say hello",
-  body: "I'm happiest on projects that need strong visuals, smooth motion and clear interfaces — whether it's a brand refresh or a set of reels.",
+  body: "I work best with founders and lean teams who need clearer visual decisions, faster production and work that supports growth.",
   comment:
     "Open to remote opportunities and freelance projects — let's make something great.",
   reactions: 3,
@@ -199,31 +197,31 @@ export const services = {
   badge: "Open to work",
   title: ["How", "I", "help"],
   intro:
-    "I partner with teams and founders who need strong visuals, polished motion and clear interfaces — from the first concept to the final export.",
+    "I give founders and lean teams the visual clarity to explain, launch and grow without slowing down for a large agency process.",
   cta: "Start a project",
   scribble: "the menu",
   items: [
     {
       title: "Visual & Brand Design",
-      body: "Logos, brand systems, social media creatives, infographics and marketing assets that look sharp across every platform.",
+      body: "A focused identity and a practical visual system so every launch, post and pitch looks like it came from the same confident company.",
       chips: ["Brand Identity", "Social Media Design", "Campaign Design", "Infographics", "Marketing Creatives"],
       accent: "lilac" as Accent,
     },
     {
       title: "Motion & Video",
-      body: "Reels, short-form content, motion graphics and video editing that grab attention and hold it.",
+      body: "Motion and edits that make the point quickly, hold attention and give your team more useful content from every idea.",
       chips: ["Video Editing", "Motion Graphics", "Reels & Short-form", "Creative Direction", "After Effects & Premiere"],
       accent: "tangerine" as Accent,
     },
     {
       title: "UI/UX Design",
-      body: "User interfaces, wireframes, prototypes and design systems for web and mobile products.",
+      body: "Clear flows and interfaces that help people understand the product sooner and help your team ship with fewer translation gaps.",
       chips: ["UI Design", "UX Flows", "Wireframing", "Prototyping", "Responsive Interfaces"],
       accent: "lime" as Accent,
     },
     {
       title: "Creative Direction",
-      body: "End-to-end creative strategy and art direction for campaigns, content and digital products.",
+      body: "A steady creative point of view across campaigns, content and product moments, so growth does not make the brand feel scattered.",
       chips: ["Art Direction", "Content Strategy", "Multi-platform Campaigns", "Design Systems", "Visual Storytelling"],
       accent: "cobalt" as Accent,
     },
@@ -307,21 +305,6 @@ export const services = {
       },
     ],
   },
-};
-
-export const playground = {
-  hint: "drag things around!",
-  items: [
-    { src: "/images/play-1.jpg", caption: "the good table", x: 8, y: 6, w: 200, r: -6, accent: "cobalt" as Accent },
-    { src: "/images/play-2.jpg", caption: "market haul", x: 30, y: 2, w: 230, r: 4, accent: "tangerine" as Accent },
-    { src: "/images/play-3.jpg", caption: "oceanário, again", x: 58, y: 8, w: 190, r: -3, accent: "lilac" as Accent },
-    { src: "/images/play-4.jpg", caption: "sunday mood", x: 80, y: 4, w: 210, r: 7, accent: "lime" as Accent },
-    { src: "/images/play-5.jpg", caption: "tiny wheels", x: 4, y: 48, w: 190, r: 5, accent: "tangerine" as Accent },
-    { src: "/images/play-6.jpg", caption: "tea o'clock", x: 26, y: 50, w: 230, r: -4, accent: "lime" as Accent },
-    { src: "/images/play-7.jpg", caption: "stripes on stripes", x: 50, y: 46, w: 200, r: 3, accent: "cobalt" as Accent },
-    { src: "/images/play-8.jpg", caption: "flowers!", x: 70, y: 52, w: 220, r: -7, accent: "lilac" as Accent },
-    { src: "/images/play-9.jpg", caption: "big naps only", x: 42, y: 24, w: 240, r: 2, accent: "tangerine" as Accent },
-  ],
 };
 
 export const contact = {
