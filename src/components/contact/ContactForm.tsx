@@ -12,7 +12,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Keep validation but make optional
 export function ContactForm() {
   const id = useId();
   const [step, setStep] = useState<0 | 1 | 2>(0);
-  const [values, setValues] = useState({ message: "", email: "" });
+  const [values, setValues] = useState({ message: "", email: "", nickname: "" });
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const total = contact.steps.length;
@@ -21,7 +21,7 @@ export function ContactForm() {
     e.preventDefault();
     setError(null);
     if (step === 0) {
-      if (values.message.trim().length < 3) return setError("Add a few words first.");
+      if (!validateMessage()) return;
       return setStep(1);
     }
     if (!EMAIL.test(values.email.trim())) return setError("That email doesn't look quite right.");
@@ -59,6 +59,19 @@ const validateMessage = () => {
       noValidate
       className="relative w-full max-w-md bg-butter p-5 text-left shadow-[0_18px_40px_-22px_rgb(22_20_15/0.55)]"
     >
+      {/* Honeypot field for spam prevention */}
+      <div className="absolute overflow-hidden -z-10 opacity-0 w-0 h-0" aria-hidden="true">
+        <input
+          id={`${id}-nickname`}
+          name="nickname"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.nickname}
+          onChange={(e) => setValues((v) => ({ ...v, nickname: e.target.value }))}
+        />
+      </div>
+
       <AnimatePresence mode="wait" initial={false}>
         {field ? (
           <motion.div
@@ -145,7 +158,7 @@ const validateMessage = () => {
           <button
             type="button"
             onClick={() => {
-              setValues({ message: "", email: "" });
+              setValues({ message: "", email: "", nickname: "" });
               setStep(0);
             }}
             className="label bg-ink px-3.5 py-2.5 text-[11px] text-paper"

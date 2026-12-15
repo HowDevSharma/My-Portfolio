@@ -1,13 +1,25 @@
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+interface ContactPayload {
+  message?: string;
+  email?: string;
+  nickname?: string;
+}
+
 /**
- * Contact form API route - validates input and sends email via Resend.
- * Uses dynamic import for Resend to avoid Next.js compilation issues.
+ * Contact form API route - validates input, blocks spam, and sends email via Resend or Formspree.
  */
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => null)) as { message?: unknown; email?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as ContactPayload | null;
   const message = typeof body?.message === "string" ? body.message.trim() : "";
   const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const nickname = typeof body?.nickname === "string" ? body.nickname.trim() : "";
+
+  // Spam honeypot protection: if hidden field is filled, silently return ok
+  if (nickname) {
+    console.warn("Honeypot field filled. Bot submission ignored.");
+    return Response.json({ ok: true });
+  }
 
   // Validate message length (3-5000 chars)
   if (message.length < 3 || message.length > 5000) {
@@ -19,32 +31,79 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "That email doesn't look quite right." }, { status: 400 });
   }
 
-  try {
-    // Import Resend dynamically at runtime
-    const { Resend } = await import('resend');
-    const resend = new Resend(process.env.RESEND_API_KEY);
+  const resendKey = process.env.RESEND_API_KEY;
+  const contactToEmail = process.env.CONTACT_TO_EMAIL ?? "inform.devsharma@gmail.com";
+  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT;
 
-    // Send notification to portfolio owner
-    await resend.emails.send({
-      from: 'contact@devsharma.studio',
-      to: 'inform.devsharma@gmail.com',
-      subject: `New message from ${email || 'anonymous'}`,
-      text: `Message: ${message}\n\nEmail: ${email || 'not provided'}`,
+  // Option 1: Try Resend if key is configured
+  if (resendKey) {
+    try {
+      const { Resend } = await import("resend");
+      const resend = new Resend(resendKey);
+
+      await resend.emails.send({
+        from: "contact@devsharma.studio",
+        to: contactToEmail,
+        subject: `New message from ${email || "anonymous"}`,
+        text: `Message: ${message}\n\nEmail: ${email || "not provided"}`,
+      });
+
+      if (email) {
+        await resend.emails.send({
+          from: "contact@devsharma.studio",
+          to: email,
+          subject: "Thanks for reaching out",
+          text: `Thanks for your message! I've received it and will get back to you soon.\n\nYour message:\n${message}`,
+        });
+      }
+
+      return Response.json({ ok: true });
+    } catch (error) {
+      console.error("Resend error:", error);
+      // Fallback to Formspree if configured on Resend failure
+      if (formspreeEndpoint) {
+        return handleFormspree(formspreeEndpoint, message, email);
+      }
+      return Response.json({ ok: false, error: "Could not send email via Resend." }, { status: 500 });
+    }
+  }
+
+  // Option 2: Fallback to Formspree if endpoint is configured
+  if (formspreeEndpoint) {
+    return handleFormspree(formspreeEndpoint, message, email);
+  }
+
+  // Option 3: Return detailed missing configuration error
+  console.warn("Contact form submitted but neither RESEND_API_KEY nor FORMSPREE_ENDPOINT are configured.");
+  return Response.json({
+    ok: false,
+    error: "Contact configuration is missing on the server. Please copy the email below instead."
+  }, { status: 500 });
+}
+
+async function handleFormspree(endpoint: string, message: string, email: string) {
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        email: email || "anonymous@devsharma.studio",
+        message,
+      }),
     });
 
-    // Send confirmation email to sender if email provided
-    if (email) {
-      await resend.emails.send({
-        from: 'contact@devsharma.studio',
-        to: email,
-        subject: 'Thanks for reaching out',
-        text: `Thanks for your message! I'll get back to you soon.\n\nMessage: ${message}`,
-      });
+    if (res.ok) {
+      return Response.json({ ok: true });
     }
 
-    return Response.json({ ok: true });
+    const errText = await res.text();
+    console.error("Formspree error response:", errText);
+    return Response.json({ ok: false, error: "Could not send message via Formspree." }, { status: 502 });
   } catch (error) {
-    console.error('Contact form error:', error);
-    return Response.json({ ok: false, error: "Something went wrong. Please try again." }, { status: 500 });
+    console.error("Formspree fallback error:", error);
+    return Response.json({ ok: false, error: "Something went wrong while sending." }, { status: 500 });
   }
 }
