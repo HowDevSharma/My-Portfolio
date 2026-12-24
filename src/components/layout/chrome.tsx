@@ -106,7 +106,7 @@ export function Cursor() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* First-visit preloader                                                        */
+/* First-visit preloader (~2s typing, once per session)                         */
 /* -------------------------------------------------------------------------- */
 
 export const SEEN_KEY = "ds-seen";
@@ -121,14 +121,14 @@ export function Preloader() {
   useEffect(() => {
     if (document.documentElement.dataset.seen) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    let t = 150;
+    let t = 100;
     for (const word of greetings) {
       for (let i = 1; i <= word.length; i++) {
         const slice = word.slice(0, i);
         timers.push(setTimeout(() => setText(slice), t));
-        t += 55;
+        t += 45;
       }
-      t += 240;
+      t += 180;
     }
     timers.push(
       setTimeout(() => {
@@ -136,7 +136,7 @@ export function Preloader() {
           sessionStorage.setItem(SEEN_KEY, "1");
         } catch {}
         setDone(true);
-      }, t + 150),
+      }, t + 200),
     );
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -148,16 +148,16 @@ export function Preloader() {
           key="preloader"
           className="preloader fixed inset-0 z-[90] grid place-items-center bg-paper [background-image:linear-gradient(to_right,var(--color-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-grid)_1px,transparent_1px)] [background-size:var(--grid-size)_var(--grid-size)]"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1], delay: 0.15 }}
+          transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden
         >
           <motion.div
-            exit={{ scale: 1.6, opacity: 0, rotate: -4 }}
-            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            className="flex min-w-16 items-center justify-center rounded-2xl border-2 border-ink bg-cobalt px-6 py-4 font-sans text-[clamp(2rem,6vw,3.5rem)] font-semibold text-white shadow-[6px_6px_0_var(--color-ink)]"
+            exit={{ scale: 1.4, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
+            className="flex min-w-16 items-center justify-center rounded-2xl border-2 border-ink bg-cobalt px-6 py-4 font-sans text-[clamp(2rem,6vw,3.5rem)] font-semibold text-paper shadow-[6px_6px_0_var(--color-ink)]"
           >
             {text}
-            <span className="ml-1 inline-block h-[0.9em] w-[3px] animate-blink bg-white" />
+            <span className="ml-1 inline-block h-[0.9em] w-[3px] animate-blink bg-paper" />
           </motion.div>
         </motion.div>
       )}

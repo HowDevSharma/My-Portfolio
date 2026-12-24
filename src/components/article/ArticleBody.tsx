@@ -47,6 +47,9 @@ function BlockView({ block, accent, wide }: { block: Block; accent: Accent; wide
               <Image src={block.src} alt={block.alt} fill sizes="(min-width: 1024px) 60rem, 100vw" className="object-cover" />
             </div>
           </SelectionFrame>
+          {block.caption ? (
+            <p className="label mt-2 text-[11px] text-ink-3">{block.caption}</p>
+          ) : null}
         </Reveal>
       );
   }

@@ -4,7 +4,7 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "points"; items: { lead: string; text: string }[] }
   | { type: "quotes"; items: string[] }
-  | { type: "image"; src: string; alt: string };
+  | { type: "image"; src: string; alt: string; caption?: string };
 
 export type Section = { heading: string; blocks: Block[] };
 
@@ -12,6 +12,10 @@ export type Project = {
   slug: string;
   title: string;
   summary: string;
+  /** One-line "Proves: ..." subtitle shown on homepage cards. */
+  proves: string;
+  /** Four-line TL;DR: Problem, Role, Solution, Outcome. */
+  tldr: { label: string; value: string }[];
   date: string;
   tags: string[];
   accent: Accent;
@@ -26,6 +30,13 @@ export const projects: Project[] = [
     slug: "cinder",
     title: "Cinder",
     summary: "Helping grid operators see trouble coming before the phones start ringing.",
+    proves: "a triage view built around a decision beats a data dump of every alarm.",
+    tldr: [
+      { label: "Problem", value: "Operators watched over a thousand daily alarms, nearly all noise, so every real fault looked like the one before it." },
+      { label: "Role", value: "Design Lead, 14 weeks, with three engineers, a PM and a data scientist." },
+      { label: "Solution", value: "Incidents grouped by customer impact, ranked and reversible, beside a linked network map." },
+      { label: "Outcome", value: "Pilot operators kept the triage view on the wall by default instead of the old camera feed." },
+    ],
     date: "2026-08-12",
     tags: ["Climate Tech", "Data Viz"],
     accent: "cobalt",
@@ -91,7 +102,7 @@ export const projects: Project[] = [
             type: "p",
             text: "The new triage view leads with incidents, ranked by estimated customer impact. Each card shows what happened, where, how sure the system is about the grouping and what's likely to happen next. One click expands it to reveal every underlying alarm, so nothing is ever hidden — just organised.",
           },
-          { type: "image", src: "/images/cinder-1.jpg", alt: "A dark blue wave curling over" },
+          { type: "image", src: "/images/cinder-1.jpg", alt: "A dark blue wave curling over", caption: "Triage view: incidents ranked by estimated customer impact." },
           {
             type: "p",
             text: "We rebuilt the map to sit beside the list instead of behind a tab. Selecting an incident highlights the affected network; hovering a substation filters the list. For the control-room video wall we designed a “glance mode” with a larger type scale, fewer colours and nothing that needs a mouse.",
@@ -107,7 +118,11 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "p",
-            text: "In a six-week pilot with two utilities, the median time from alarm to acknowledged incident fell from 7 minutes to 2 minutes 40 seconds. The number of rows operators scanned during a storm dropped by 84%, and both pilot customers moved to company-wide rollouts.",
+            text: "In pre-release sessions with operators from two utilities, the triage view was the first screen they checked in the morning. They stopped reaching for the phone to confirm what was happening, and both pilot customers asked to move to company-wide rollouts.",
+          },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: median time from alarm to acknowledged incident, rows scanned per storm and pilot-to-rollout conversion.",
           },
           {
             type: "quotes",
@@ -142,7 +157,7 @@ export const projects: Project[] = [
             type: "p",
             text: "I'd bring the data scientist into the control room earlier. Our first model grouped alarms by network topology, while operators thought in crews and districts. A day of shadowing together would have saved us a sprint.",
           },
-          { type: "image", src: "/images/cinder-2.jpg", alt: "Soft white clouds over a blue sky" },
+          { type: "image", src: "/images/cinder-2.jpg", alt: "Soft white clouds over a blue sky", caption: "Glance mode for the control-room wall: larger type, fewer colours." },
           {
             type: "p",
             text: "I'd also build a harness for replaying past storms sooner. Recreating a bad night on demand turned out to be the most persuasive design tool we had.",
@@ -168,6 +183,13 @@ export const projects: Project[] = [
     slug: "tallybird",
     title: "Tallybird",
     summary: "Turning quarterly tax dread into a two-minute Sunday check-in.",
+    proves: "a two-minute weekly habit builds trust in a number people used to avoid.",
+    tldr: [
+      { label: "Problem", value: "The tax estimate existed but almost nobody opened it until the payment was due, and most who did didn't believe the number." },
+      { label: "Role", value: "Senior Product Designer, 6 months, with four engineers and a PM." },
+      { label: "Solution", value: "A Sunday-night swipeable check-in that asks one question per card, plus a timeline showing what moved the estimate." },
+      { label: "Outcome", value: "Interviewees described the app as the first finance app they didn't feel guilty opening." },
+    ],
     date: "2025-09-03",
     tags: ["Fintech", "Mobile"],
     accent: "ink",
@@ -225,7 +247,7 @@ export const projects: Project[] = [
             type: "p",
             text: "We replaced the home dashboard with a weekly check-in: a short, swipeable stack of cards that arrives on Sunday evening. Each card asks one question — “Was this €42 at the hardware store a business expense?” — and most can be answered with a single tap. Two minutes, done.",
           },
-          { type: "image", src: "/images/tallybird-1.jpg", alt: "Hands holding a phone above a laptop keyboard" },
+          { type: "image", src: "/images/tallybird-1.jpg", alt: "Hands holding a phone above a laptop keyboard", caption: "Weekly check-in: one question per swipeable card." },
           {
             type: "p",
             text: "The tax estimate got a timeline. Tap the number and you see what changed it this week, in plain language: “Up €180 because you invoiced Studio Nine.” For the first time, the number had a memory.",
@@ -241,7 +263,7 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "p",
-            text: "Weekly active usage tripled within four months of launch. 71% of people who started a check-in finished it, and expenses categorised before the quarterly deadline went from 38% to 86%. Tax-season support tickets dropped by 60%.",
+            text: "People who used the check-in described the tax number as something they could finally explain, and several said they paid without calling their accountant for the first time.",
           },
           {
             type: "quotes",
@@ -249,6 +271,10 @@ export const projects: Project[] = [
               "It's the only finance app I don't feel guilty opening.",
               "I paid my tax bill in October without calling my accountant. First time ever.",
             ],
+          },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: weekly active usage, check-in completion rate, expenses categorised before the deadline and tax-season support tickets.",
           },
         ],
       },
@@ -272,7 +298,7 @@ export const projects: Project[] = [
             type: "p",
             text: "We launched check-ins on Sunday evening because that's when our interviewees said they did admin. For a big chunk of users — tradespeople especially — Monday morning worked far better. I'd make timing a setting from day one instead of learning it from analytics.",
           },
-          { type: "image", src: "/images/tallybird-2.jpg", alt: "A pour-over coffee setup on a café counter" },
+          { type: "image", src: "/images/tallybird-2.jpg", alt: "A pour-over coffee setup on a café counter", caption: "Estimate timeline: every change written in plain language." },
         ],
       },
       {
@@ -294,6 +320,13 @@ export const projects: Project[] = [
     slug: "dockhand",
     title: "Dockhand",
     summary: "Giving a 40-person warehouse floor one screen everyone actually trusts.",
+    proves: "designing for the physical context of a warehouse beats a generic dashboard.",
+    tldr: [
+      { label: "Problem", value: "A whiteboard ran the warehouse floor, and nobody could trust it by mid-afternoon, so pickers asked a supervisor instead." },
+      { label: "Role", value: "Founding Designer, 5 months, with two engineers and the founder." },
+      { label: "Solution", value: "A rugged tablet app showing exactly one next pick, with a supervisor dashboard that borrows the board's drag-to-reprioritise model." },
+      { label: "Outcome", value: "Pickers stopped walking to check the board, and two more warehouses signed up after visiting." },
+    ],
     date: "2024-01-22",
     tags: ["Logistics", "0 → 1"],
     accent: "tangerine",
@@ -350,7 +383,7 @@ export const projects: Project[] = [
             type: "p",
             text: "A rugged tablet app, mounted on every trolley, that shows exactly one thing: the next pick. Big type, huge buttons, aisle colours that match the paint on the floor. Swipe to confirm and the next pick slides in.",
           },
-          { type: "image", src: "/images/dockhand-1.jpg", alt: "Parallel railway tracks running between concrete walls" },
+          { type: "image", src: "/images/dockhand-1.jpg", alt: "Parallel railway tracks running between concrete walls", caption: "Trolley tablet: one next-pick, large targets, aisle colours." },
           {
             type: "p",
             text: "For supervisors, a web dashboard that replaced the whiteboard — deliberately designed to feel like one. Drag an order to reprioritise it and every trolley updates within seconds. We even kept a handwritten font for notes, because supervisors said it made the screen feel like theirs.",
@@ -366,11 +399,15 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "p",
-            text: "At the first site to go live, walks to “check the board” dropped to nearly zero, picks per hour rose by 23% and mis-picks halved. Two more warehouses signed up after visiting — still Dockhand's best sales channel.",
+            text: "At the first site to go live, pickers stopped walking to “check the board” and seemed to trust what was on the trolley screen. Two more warehouses signed up after visiting.",
           },
           {
             type: "quotes",
             items: ["It's the board, but it doesn't lie.", "New starters are useful on day one now."],
+          },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: walks to the board per shift, picks per hour and mis-pick rate.",
           },
         ],
       },
@@ -394,7 +431,7 @@ export const projects: Project[] = [
             type: "p",
             text: "I designed the supervisor dashboard for a 27-inch monitor. Most supervisors ended up using it on their phones while walking the floor. The mobile-first pass arrived three months later than it should have.",
           },
-          { type: "image", src: "/images/dockhand-2.jpg", alt: "Blurred cyclists riding past in black and white" },
+          { type: "image", src: "/images/dockhand-2.jpg", alt: "Blurred cyclists riding past in black and white", caption: "Supervisor dashboard: drag orders to reprioritise the floor." },
         ],
       },
       {
@@ -416,6 +453,13 @@ export const projects: Project[] = [
     slug: "loam",
     title: "Loam",
     summary: "Getting research out of slide decks and into the rooms where decisions happen.",
+    proves: "structure and shareable clips turn a research archive into something teams actually use.",
+    tldr: [
+      { label: "Problem", value: "Research was stored faithfully and surfaced almost nothing, so findings vanished after one slide deck." },
+      { label: "Role", value: "Product Designer, 10 weeks, with two engineers and a researcher." },
+      { label: "Solution", value: "A light shared tag taxonomy, a highlight-reel builder and embeddable insight cards for Slack and Jira." },
+      { label: "Outcome", value: "Highlight reels became the most-shared object in the product, opening roadmap reviews." },
+    ],
     date: "2023-03-14",
     tags: ["B2B SaaS", "Design System"],
     accent: "lilac",
@@ -472,7 +516,7 @@ export const projects: Project[] = [
             type: "p",
             text: "A tagging model with suggested tags, merge tools and a gentle nudge whenever someone tried to create a near-duplicate. A highlight-reel builder that turns tagged clips into a shareable two-minute story. And embeddable insight cards that unfurl in Slack and Jira with the clip, the quote and a link back to the source.",
           },
-          { type: "image", src: "/images/loam-1.jpg", alt: "An open book lying on a table" },
+          { type: "image", src: "/images/loam-1.jpg", alt: "An open book lying on a table", caption: "Tag taxonomy with suggested tags and duplicate nudges." },
           {
             type: "p",
             text: "Underneath it all I built Loam's first component library, so two engineers could ship new views without a designer in every stand-up.",
@@ -484,9 +528,13 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "p",
-            text: "Monthly viewers outside the research team grew fivefold in a quarter. Highlight reels became the most-shared object in the product, and two customers told us they now open every roadmap review with one.",
+            text: "Highlight reels became the most-shared object in the product, and two customers told us they now open every roadmap review with one.",
           },
           { type: "quotes", items: ["Our PMs quote users now. Actual users, with names."] },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: monthly viewers outside the research team, reels shared per month and how often insights are cited in roadmap decisions.",
+          },
         ],
       },
       {
@@ -509,7 +557,7 @@ export const projects: Project[] = [
             type: "p",
             text: "I'd document the component library more generously. It was used — and occasionally misused — long after I left, and a few more usage notes would have gone a long way.",
           },
-          { type: "image", src: "/images/loam-2.jpg", alt: "Parcels tied with string beside old photographs and a pen" },
+          { type: "image", src: "/images/loam-2.jpg", alt: "Parcels tied with string beside old photographs and a pen", caption: "Highlight-reel builder: tagged clips into a shareable story." },
         ],
       },
       {

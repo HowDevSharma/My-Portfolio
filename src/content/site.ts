@@ -47,7 +47,7 @@ export const greetings = ["Namaste!", "Hello!", "Sat Sri Akal!"];
 export const home = {
   hero: {
     kicker: "hi, i'm",
-    tagline: "I help lean teams turn rough ideas into clear, useful visual systems.",
+    tagline: "Multimedia and product designer for founders and lean teams.",
     notes: [
       { text: "Now: building at Devverse", accent: "lime" as Accent },
       { text: "Design support for lean teams", accent: "lilac" as Accent },

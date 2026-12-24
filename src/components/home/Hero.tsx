@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { home, site } from "@/content/site";
 import { Canvas, Draggable, LiveClock } from "@/components/ui/motion";
@@ -10,10 +9,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const reduce = useReducedMotion();
-  // Wait for the first-visit preloader before playing the entrance.
-  const [delay] = useState(() =>
-    typeof document !== "undefined" && !document.documentElement.dataset.seen ? 2.3 : 0.1,
-  );
+  // Wait for the first-visit preloader (~2.2s) before playing the entrance.
+  const delay = 2.3;
   const { hero } = home;
   const letters = [...site.firstName.toUpperCase()];
 

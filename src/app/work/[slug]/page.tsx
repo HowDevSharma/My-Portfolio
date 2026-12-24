@@ -7,6 +7,7 @@ import { Ruler } from "@/components/layout/Ruler";
 import { ContactCta, Footer } from "@/components/layout/Footer";
 import { ArticleBody } from "@/components/article/ArticleBody";
 import { ProjectCard } from "@/components/work/ProjectStack";
+import { CaseStudyContactBar } from "@/components/work/CaseStudyContactBar";
 import { Icon } from "@/components/ui/Icon";
 import { Pop, Reveal, SplitTitle } from "@/components/ui/motion";
 import { DateLabel, FolderChip, Scribble, SelectionFrame } from "@/components/ui/primitives";
@@ -63,6 +64,17 @@ export default async function CaseStudyPage(props: RouteProps) {
           </dl>
         </header>
 
+        <Reveal className="shell mt-12 sm:mt-16">
+          <dl className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-4">
+            {project.tldr.map((row) => (
+              <div key={row.label} className="bg-card p-4 sm:p-5">
+                <dt className="label text-[11px] text-ink-3">{row.label}</dt>
+                <dd className="mt-2 text-[15px] leading-snug text-ink-2">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
         <Reveal className="shell mt-16 sm:mt-20">
           <SelectionFrame accent={frameAccent}>
             <div className="relative aspect-[16/10] overflow-hidden bg-line sm:aspect-[16/8]">
@@ -95,6 +107,7 @@ export default async function CaseStudyPage(props: RouteProps) {
         </div>
       </section>
 
+      <CaseStudyContactBar />
       <ContactCta />
       <Footer />
     </>

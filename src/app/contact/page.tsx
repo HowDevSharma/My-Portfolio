@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { contact, site, socials } from "@/content/site";
 import { Ruler } from "@/components/layout/Ruler";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 import { Icon } from "@/components/ui/Icon";
 import { Pop, Reveal } from "@/components/ui/motion";
 import { Polaroid, Scribble, SelectionFrame } from "@/components/ui/primitives";
@@ -64,6 +65,7 @@ export default function ContactPage() {
         <p className="label mt-8 text-[12px] text-ink-3">
           or email <a href={`mailto:${site.email}`} className="text-ink underline underline-offset-4">{site.email}</a>
         </p>
+        <CopyEmailButton />
       </section>
     </>
   );

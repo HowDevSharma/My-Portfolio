@@ -109,7 +109,7 @@ export function Nav() {
                 )}
               >
                 <Icon name="send" size={14} />
-                Contact
+                Let&apos;s talk
               </Link>
             </div>
 
@@ -165,6 +165,14 @@ export function Nav() {
               })}
             </nav>
             <div className="mt-auto grid gap-3 px-4 py-8">
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="label flex h-12 items-center justify-between bg-ink px-4 text-[13px] text-paper transition-colors hover:bg-cobalt hover:text-white"
+              >
+                Let&apos;s talk
+                <Icon name="send" size={15} />
+              </Link>
               <a href={`mailto:${site.email}`} className="label flex items-center gap-2 text-[13px]">
                 <Icon name="mail" size={14} /> {site.email}
               </a>

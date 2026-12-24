@@ -55,12 +55,20 @@ export function ProjectCard({
         )}
       >
         <div className="flex flex-col py-2 sm:py-4">
-          <DateLabel>{formatDate(project.date)}</DateLabel>
+          <div className="flex items-center gap-3">
+            <DateLabel>{formatDate(project.date)}</DateLabel>
+            {index === 0 ? (
+              <span className="label rounded bg-ink px-2 py-1 text-[10px] text-paper">Latest</span>
+            ) : null}
+          </div>
           <h3 className="mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
             <Link href={`/work/${project.slug}`}>{project.title}</Link>
           </h3>
           <p className={cn("mt-4 max-w-sm text-lg leading-snug", dark ? "text-white/85" : "text-ink/80")}>
             {project.summary}
+          </p>
+          <p className={cn("mt-2 max-w-sm text-sm leading-snug", dark ? "text-white/70" : "text-ink/65")}>
+            <span className="font-semibold">Proves:</span> {project.proves}
           </p>
           <div className="mt-6">
             <ArrowLink href={`/work/${project.slug}`}>View project</ArrowLink>
