@@ -13,7 +13,7 @@ export type Accent = "cobalt" | "lime" | "tangerine" | "lilac" | "ink";
 export const site = {
   name: "Dev Sharma",
   firstName: "Dev",
-  role: "Multimedia Designer",
+  role: "Multidisciplinary Designer",
   location: "Meerut, IN",
   timeZone: "Asia/Kolkata",
   cityLabel: "Meerut",
@@ -21,9 +21,9 @@ export const site = {
   phone: "",
   url: "https://devsharma.studio",
   description:
-    "Dev Sharma is a multimedia designer in India specialising in visual design, motion graphics, video editing, UI/UX and branding for clients across India and the United States.",
+    "Dev Sharma is a multidisciplinary designer in India covering visual design, motion & video editing, UI/UX, and social media management for brands and lean teams across India and the US.",
   avatar: "/images/avatar.jpg",
-  availability: "Open to remote opportunities",
+  availability: "Open to remote roles & freelance · Design, Video & Social",
   copyright: "Dev Sharma",
   builtIn: "Designed & built in India",
 };
@@ -38,7 +38,7 @@ export const nav = [
 export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/howdevsharma", icon: "linkedin" },
   { label: "Instagram", href: "https://www.instagram.com/howdevsharma", icon: "instagram" },
-  { label: "Discord", href: "https://discord.gg/W4CS4DPgKh", icon: "discord" },
+  { label: "X", href: "https://x.com/howdevsharma", icon: "x" },
 ] as const;
 
 /** Greetings typed out by the first-visit preloader. */
@@ -47,13 +47,13 @@ export const greetings = ["Namaste!", "Hello!", "Sat Sri Akal!"];
 export const home = {
   hero: {
     kicker: "hi, i'm",
-    tagline: "Multimedia and product designer for founders and lean teams.",
+    tagline: "Visuals, motion, video and UI — all from one place.",
     notes: [
       { text: "Now: building at Devverse", accent: "lime" as Accent },
-      { text: "Design support for lean teams", accent: "lilac" as Accent },
+      { text: "India & US remote clients", accent: "lilac" as Accent },
     ],
     tags: [
-      { text: "Multimedia Designer", accent: "tangerine" as Accent },
+      { text: "Multidisciplinary Designer", accent: "tangerine" as Accent },
       { text: "Meerut, IN", accent: "cobalt" as Accent },
     ],
     pins: [
@@ -68,18 +68,18 @@ export const home = {
     // Each phrase is followed by an inline sticker: "avatar" | "knot" | "wave".
     statement: [
       { text: "I'm Dev", media: "avatar" },
-      { text: "a multimedia designer who gives lean teams sharper visuals, motion", media: "knot" },
-      { text: "and interfaces that move work forward", media: "wave" },
+      { text: "a multidisciplinary designer handling graphics, video edits, interfaces and social content", media: "knot" },
+      { text: "so small teams don't need three different people to keep things moving", media: "wave" },
     ],
     polaroids: [
       { src: "/images/portrait.jpg", caption: "that's me", alt: "Dev working at his desk" },
       { src: "/images/workspace.jpg", caption: "the setup", alt: "Overhead view of a creative workspace" },
     ],
     skills: [
-      { label: "Visual Design", accent: "tangerine" as Accent, icon: "grid" as IconName },
+      { label: "Visual & Brand Design", accent: "tangerine" as Accent, icon: "grid" as IconName },
       { label: "Motion & Video", accent: "cobalt" as Accent, icon: "bolt" as IconName },
       { label: "UI/UX Design", accent: "lilac" as Accent, icon: "blocks" as IconName },
-      { label: "Brand Identity", accent: "lime" as Accent, icon: "compass" as IconName },
+      { label: "Social Media Handling", accent: "lime" as Accent, icon: "compass" as IconName },
     ],
   },
   featured: {
@@ -101,11 +101,11 @@ export const about = {
     label: "The long version",
     statement: home.intro.statement,
     paragraphs: [
-      "I help founders and lean teams turn unfinished ideas into visual work they can use: brand systems, motion, content and interfaces with a clear job to do.",
-      "That means fewer rounds spent debating taste, faster handoffs and visuals that make the product easier to understand, trust and choose - from a Reel for a San Diego marketing team to an interface for a product company in India.",
+      "I work across visual design, video editing, UI and social media, so a small team can get graphics, Reels, an interface and a consistent social page from one person instead of hiring three.",
+      "Alongside that, I enjoy AI-assisted web prototyping (vibe coding) to get ideas onto the live web faster. That means fewer rounds spent debating taste, quicker handoffs and work that makes the product easier to understand, trust and choose - from a Reel for a San Diego marketing team to an interface for a product company in India.",
     ],
     notes: [
-      "I run Devverse from Meerut, partnering with founders and small teams that need a creative partner who can find the signal, make the work and keep momentum through delivery.",
+      "I run Devverse from Meerut, working with founders and small teams that need one reliable person to handle design, video and social without agency overhead.",
       "I hold a BCA from Chaudhary Charan Singh University and a Diploma in Graphic Design & Video Editing from Arena Animation. I speak English, Hindi and Punjabi.",
     ],
     polaroid: { src: "/images/portrait-2.jpg", caption: "that's me", alt: "Dev Sharma portrait" },
@@ -122,7 +122,7 @@ export const about = {
       },
       {
         title: "Context shapes craft",
-        body: "A LinkedIn carousel isn't an Instagram Reel. A warehouse dashboard isn't a landing page. I design for where the work actually lives — platform, audience and intent.",
+        body: "A LinkedIn carousel isn't an Instagram Reel. A product interface isn't a landing page. I design for where the work actually lives — platform, audience and intent.",
         note: "know your canvas!",
         accent: "tangerine" as Accent,
       },
@@ -147,7 +147,7 @@ export const about = {
       {
         company: "Devverse",
         logo: "flame" as IconName,
-        role: "Founder & Creative Lead",
+        role: "Founder & Independent Creative Lead",
         body: "Leading independent creative projects and client work across visual design, branding, social media content, motion graphics and digital design — including international clients DevCommX (San Diego) and Kemboi Financial Agency (Houston).",
         dates: "2022 – Now",
         current: true,
@@ -186,9 +186,9 @@ export const about = {
 
 export const contactCta = {
   title: "Say hello",
-  body: "I work best with founders and lean teams who need clearer visual decisions, faster production and work that supports growth.",
+  body: "I work best with teams that need design, video and social handled in one place — clear decisions, faster production and work that supports growth.",
   comment:
-    "Open to remote opportunities and freelance projects — let's make something great.",
+    "Open to remote roles, monthly retainers and freelance projects — I reply within 48 hours.",
   reactions: 3,
   button: "Get in touch",
 };
@@ -197,32 +197,32 @@ export const services = {
   badge: "Open to work",
   title: ["How", "I", "help"],
   intro:
-    "I give founders and lean teams the visual clarity to explain, launch and grow without slowing down for a large agency process.",
+    "I help small teams handle design, reels, UI and social pages from one desk — practical output without the overhead of a full agency.",
   cta: "Start a project",
   scribble: "the menu",
   items: [
     {
       title: "Visual & Brand Design",
-      body: "A focused identity and a practical visual system so every launch, post and pitch looks like it came from the same confident company.",
+      body: "Social creatives, brand visuals, infographics and campaign graphics that keep every launch, post and pitch looking like the same confident company.",
       chips: ["Brand Identity", "Social Media Design", "Campaign Design", "Infographics", "Marketing Creatives"],
       accent: "lilac" as Accent,
     },
     {
       title: "Motion & Video",
-      body: "Motion and edits that make the point quickly, hold attention and give your team more useful content from every idea.",
-      chips: ["Video Editing", "Motion Graphics", "Reels & Short-form", "Creative Direction", "After Effects & Premiere"],
+      body: "Reels, short-form edits and motion graphics made in Premiere Pro, After Effects and DaVinci Resolve.",
+      chips: ["Reels & Short-form", "Video Editing", "Motion Graphics", "Premiere Pro", "After Effects & DaVinci Resolve"],
       accent: "tangerine" as Accent,
     },
     {
       title: "UI/UX Design",
-      body: "Clear flows and interfaces that help people understand the product sooner and help your team ship with fewer translation gaps.",
+      body: "Wireframes, user flows, clean responsive interfaces and clickable prototypes built in Figma.",
       chips: ["UI Design", "UX Flows", "Wireframing", "Prototyping", "Responsive Interfaces"],
       accent: "lime" as Accent,
     },
     {
-      title: "Creative Direction",
-      body: "A steady creative point of view across campaigns, content and product moments, so growth does not make the brand feel scattered.",
-      chips: ["Art Direction", "Content Strategy", "Multi-platform Campaigns", "Design Systems", "Visual Storytelling"],
+      title: "Social Media & Content Management",
+      body: "Accounts handled end-to-end: content calendars, posting schedules, deciding what fits the page and what stays out, and keeping feeds consistent.",
+      chips: ["Account Management", "Content Calendars", "Posting Schedules", "Content Strategy", "Feed Consistency"],
       accent: "cobalt" as Accent,
     },
   ],
@@ -261,7 +261,7 @@ export const services = {
       {
         label: "Design",
         accent: "tangerine" as Accent,
-        items: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "CorelDRAW", "Affinity Suite"],
+        items: ["Adobe Photoshop", "Adobe Illustrator", "Figma", "Adobe InDesign", "CorelDRAW", "Affinity Suite"],
       },
       {
         label: "Motion & Video",
@@ -269,14 +269,14 @@ export const services = {
         items: ["Adobe After Effects", "Adobe Premiere Pro", "DaVinci Resolve"],
       },
       {
-        label: "UI/UX",
+        label: "UI/UX & Web",
         accent: "lime" as Accent,
-        items: ["Wireframing", "Prototyping", "Design Systems", "Responsive Interfaces"],
+        items: ["Wireframing", "Prototyping", "Responsive Interfaces", "AI-Assisted Web Prototyping"],
       },
       {
-        label: "Strategy",
+        label: "Social & Content",
         accent: "lilac" as Accent,
-        items: ["Brand Identity", "Art Direction", "Content Strategy", "Campaign Design"],
+        items: ["Account Management", "Content Calendars", "Posting Strategy", "Campaign Creatives"],
       },
     ],
   },
@@ -300,7 +300,7 @@ export const services = {
       },
       {
         q: "Do you do front-end development too?",
-        a: "I focus on design, but I understand responsive interfaces and can hand off specs that developers can implement directly.",
+        a: "Design, motion and social are my main focus. That said, I'm comfortable building AI-assisted, vibe-coded web prototypes and landing pages, and I hand off clean specs to developers when needed.",
         accent: "lilac" as Accent,
       },
     ],
