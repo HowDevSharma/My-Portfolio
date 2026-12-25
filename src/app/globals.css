@@ -6,28 +6,37 @@
  * Every component references the named colours below — never raw hex.
  */
 @theme {
-  --color-paper: #0a0a0a;
-  --color-card: #161616;
-  --color-ink: #ededed;
-  --color-ink-2: #b0b0b0;
-  --color-ink-3: #7a7a7a;
-  --color-line: #2b2b2b;
-  --color-grid: rgb(237 237 237 / 0.055);
+  /* Light defaults keep every utility (bg-paper, text-ink, …) generated. Dark
+     overrides live in [data-theme="dark"] below and win by source order. */
+  --color-paper: #faf5eb;
+  --color-card: #fffdf9;
+  --color-ink: #191714;
+  --color-ink-2: #4a4338;
+  --color-ink-3: #6b6255;
+  --color-line: #e6dfd0;
+  --color-grid: rgb(25 23 20 / 0.06);
 
-  --color-cobalt: #14b8a6;
-  --color-cobalt-soft: #123b39;
-  --color-lime: #ff6b00;
-  --color-lime-soft: #4a240d;
-  --color-tangerine: #ff8a3d;
-  --color-tangerine-soft: #4d2b18;
-  --color-lilac: #78d8cf;
-  --color-lilac-soft: #163b39;
-  --color-butter: #ffd166;
+  --color-cobalt: #0b7c70;
+  --color-cobalt-soft: #dcf4f1;
+  --color-lime: #f08a24;
+  --color-lime-soft: #fdeedd;
+  --color-tangerine: #f59a4a;
+  --color-tangerine-soft: #fee0cf;
+  --color-lilac: #7cc7c1;
+  --color-lilac-soft: #dcf4f1;
+  --color-butter: #e8bd4b;
 
-  /* Muted accent shades for text on dark surfaces. */
-  --color-lime-deep: #ff9b5c;
-  --color-tangerine-deep: #ffb07a;
-  --color-lilac-deep: #9be8df;
+  --color-lime-deep: #b33a00;
+  --color-tangerine-deep: #b34707;
+  --color-lilac-deep: #0f6f68;
+
+  /* Text on solid accent surfaces, and lime text on an ink surface. Flip per theme. */
+  --color-on-cobalt: #ffffff;
+  --color-on-lime: #191714;
+  --color-on-tangerine: #191714;
+  --color-on-lilac: #191714;
+  --color-on-ink: var(--color-paper);
+  --color-lime-on-ink: #f08a24;
 
   --breakpoint-xs: 30rem;
 
@@ -41,6 +50,76 @@
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, monospace;
   --font-hand: var(--font-gochi), "Comic Sans MS", cursive;
+}
+
+/* Warm editorial light palette. Tailwind utilities (bg-paper, text-ink, …) resolve
+   these custom properties wherever they cascade from — here, :root / [data-theme]. */
+:root, [data-theme="light"] {
+  --color-paper: #faf5eb;
+  --color-card: #fffdf9;
+  --color-ink: #191714;
+  --color-ink-2: #4a4338;
+  --color-ink-3: #6b6255;
+  --color-line: #e6dfd0;
+  --color-grid: rgb(25 23 20 / 0.06);
+
+  --color-cobalt: #0b7c70;
+  --color-cobalt-soft: #dcf4f1;
+  --color-lime: #f08a24;
+  --color-lime-soft: #fdeedd;
+  --color-tangerine: #f59a4a;
+  --color-tangerine-soft: #fee0cf;
+  --color-lilac: #7cc7c1;
+  --color-lilac-soft: #dcf4f1;
+  --color-butter: #e8bd4b;
+
+  --color-lime-deep: #b33a00;
+  --color-tangerine-deep: #b34707;
+  --color-lilac-deep: #0f6f68;
+
+  --color-on-cobalt: #ffffff;
+  --color-on-lime: #191714;
+  --color-on-tangerine: #191714;
+  --color-on-lilac: #191714;
+  --color-on-ink: var(--color-paper);
+  --color-lime-on-ink: #f08a24;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-paper: #121316;
+  --color-card: #1b1d22;
+  --color-ink: #f3f1ec;
+  --color-ink-2: #b9b5ab;
+  --color-ink-3: #8f8b83;
+  --color-line: #2c2f36;
+  --color-grid: rgb(243 241 236 / 0.055);
+
+  --color-cobalt: #14b8a6;
+  --color-cobalt-soft: #123b39;
+  --color-lime: #ff6b00;
+  --color-lime-soft: #4a240d;
+  --color-tangerine: #ff8a3d;
+  --color-tangerine-soft: #4d2b18;
+  --color-lilac: #78d8cf;
+  --color-lilac-soft: #163b39;
+  --color-butter: #ffd166;
+
+  --color-lime-deep: #ff9b5c;
+  --color-tangerine-deep: #ffb07a;
+  --color-lilac-deep: #9be8df;
+
+  /* Dark surfaces: accents are bright, so dark ink reads on cobalt/lime/tangerine/lilac.
+     Accent text on the light ink chip needs a darker shade to clear AA. */
+  --color-on-cobalt: #191714;
+  --color-on-lime: #191714;
+  --color-on-tangerine: #191714;
+  --color-on-lilac: #191714;
+  --color-on-ink: #191714;
+  --color-lime-on-ink: #b33a00;
+
+  color-scheme: dark;
 }
 
 @keyframes marquee {
@@ -75,7 +154,6 @@
 :root {
   --nav-h: 3.25rem;
   --grid-size: 100px;
-  color-scheme: dark;
 }
 
 html {
@@ -98,7 +176,7 @@ body {
 
 ::selection {
   background: var(--color-lime);
-  color: var(--color-ink);
+  color: #191714;
 }
 
 :focus-visible {
@@ -180,6 +258,20 @@ html[data-seen] .preloader {
 
   .prose-case p {
     color: var(--color-ink-2);
+  }
+
+  /* Fixed-bright yellow (butter) surfaces keep the light palette in both themes. */
+  .on-butter {
+    --color-paper: #faf5eb;
+    --color-card: #fffdf9;
+    --color-ink: #191714;
+    --color-ink-2: #4a4338;
+    --color-ink-3: #6b6255;
+    --color-line: #e6dfd0;
+    --color-cobalt: #0b7c70;
+    --color-lime: #d95500;
+    --color-lime-on-ink: #f08a24;
+    --color-tangerine-deep: #b34707;
   }
 }
 

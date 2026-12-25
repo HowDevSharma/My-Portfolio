@@ -55,9 +55,9 @@ export function ServiceBands({ items }: { items: Service[] }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="mt-6">
-                  <SplitTitle as="h2" text={first} className="text-[clamp(2.75rem,9vw,7rem)]" />
+                  <SplitTitle as="h2" text={first} className="text-[clamp(2.25rem,9vw,7rem)]" />
                   {rest.length > 0 && (
-                    <SplitTitle as="p" text={rest.join(" ")} delay={0.2} className="text-[clamp(2.75rem,9vw,7rem)]" />
+                    <SplitTitle as="p" text={rest.join(" ")} delay={0.2} className="text-[clamp(2.25rem,9vw,7rem)]" />
                   )}
                 </div>
                 <Reveal>

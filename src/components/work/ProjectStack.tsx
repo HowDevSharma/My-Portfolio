@@ -64,10 +64,10 @@ export function ProjectCard({
           <h3 className="mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
             <Link href={`/work/${project.slug}`}>{project.title}</Link>
           </h3>
-          <p className={cn("mt-4 max-w-sm text-lg leading-snug", dark ? "text-white/85" : "text-ink/80")}>
+          <p className={cn("mt-4 max-w-sm text-lg leading-snug", dark ? a.onBg : "text-ink/80")}>
             {project.summary}
           </p>
-          <p className={cn("mt-2 max-w-sm text-sm leading-snug", dark ? "text-white/70" : "text-ink/65")}>
+          <p className={cn("mt-2 max-w-sm text-sm leading-snug", dark ? a.onBg : "text-ink/65")}>
             <span className="font-semibold">Proves:</span> {project.proves}
           </p>
           <div className="mt-6">
@@ -93,7 +93,7 @@ export function ProjectCard({
             />
           </div>
           <span className="label absolute top-3 right-3 z-10 flex items-center gap-1.5 bg-ink px-2 py-1.5 text-[11px] text-paper">
-            <Icon name="image" size={13} className="text-lime" />
+            <Icon name="image" size={13} className="text-lime-on-ink" />
             {project.slug}.jpg
           </span>
         </SelectionFrame>

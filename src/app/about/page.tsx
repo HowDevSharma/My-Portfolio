@@ -116,7 +116,7 @@ export default function AboutPage() {
                   className={cn("py-10 sm:py-12", i > 0 && "border-t border-line")}
                 >
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <span className="grid size-11 place-items-center rounded-xl bg-ink text-lime">
+                    <span className="grid size-11 place-items-center rounded-xl bg-ink text-lime-on-ink">
                       <Icon name={item.logo} size={22} />
                     </span>
                     <h2 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-none font-semibold tracking-tight">
@@ -128,7 +128,7 @@ export default function AboutPage() {
                   <span
                     className={cn(
                       "label mt-5 inline-flex items-center gap-2 border-[1.5px] border-ink px-2.5 py-1.5 text-[11px]",
-                      item.current ? "bg-lime" : "bg-card",
+                      item.current ? "bg-lime text-on-lime" : "bg-card",
                     )}
                   >
                     <Icon name={item.current ? "bolt" : "grid"} size={12} />

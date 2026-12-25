@@ -95,7 +95,7 @@ export function Cursor() {
         <span
           className={cn(
             "label absolute top-5 left-4 rounded-full px-2.5 py-1.5 text-[11px] transition-colors duration-200",
-            hot ? "bg-lime text-ink" : "bg-ink text-paper",
+            hot ? "bg-lime text-on-lime" : "bg-ink text-paper",
           )}
         >
           You
@@ -154,7 +154,7 @@ export function Preloader() {
           <motion.div
             exit={{ scale: 1.4, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
-            className="flex min-w-16 items-center justify-center rounded-2xl border-2 border-ink bg-cobalt px-6 py-4 font-sans text-[clamp(2rem,6vw,3.5rem)] font-semibold text-paper shadow-[6px_6px_0_var(--color-ink)]"
+            className="flex min-w-16 items-center justify-center rounded-2xl border-2 border-ink bg-cobalt px-6 py-4 font-sans text-[clamp(2rem,6vw,3.5rem)] font-semibold text-on-cobalt shadow-[6px_6px_0_var(--color-ink)]"
           >
             {text}
             <span className="ml-1 inline-block h-[0.9em] w-[3px] animate-blink bg-paper" />

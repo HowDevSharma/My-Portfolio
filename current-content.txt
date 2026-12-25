@@ -1,0 +1,926 @@
+﻿
+===== projects.ts =====
+
+import type { Accent } from "./site";
+
+export type Block =
+  | { type: "p"; text: string }
+  | { type: "points"; items: { lead: string; text: string }[] }
+  | { type: "quotes"; items: string[] }
+  | { type: "image"; src: string; alt: string; caption?: string };
+
+export type Section = { heading: string; blocks: Block[] };
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** One-line "Proves: ..." subtitle shown on homepage cards. */
+  proves: string;
+  /** Four-line TL;DR: Problem, Role, Solution, Outcome. */
+  tldr: { label: string; value: string }[];
+  date: string;
+  tags: string[];
+  accent: Accent;
+  cover: string;
+  coverAlt: string;
+  meta: { label: string; value: string }[];
+  sections: Section[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "cinder",
+    title: "Cinder",
+    summary: "Helping grid operators see trouble coming before the phones start ringing.",
+    proves: "a triage view built around a decision beats a data dump of every alarm.",
+    tldr: [
+      { label: "Problem", value: "Operators watched over a thousand daily alarms, nearly all noise, so every real fault looked like the one before it." },
+      { label: "Role", value: "Design Lead, 14 weeks, with three engineers, a PM and a data scientist." },
+      { label: "Solution", value: "Incidents grouped by customer impact, ranked and reversible, beside a linked network map." },
+      { label: "Outcome", value: "Pilot operators kept the triage view on the wall by default instead of the old camera feed." },
+    ],
+    date: "2026-08-12",
+    tags: ["Climate Tech", "Data Viz"],
+    accent: "cobalt",
+    cover: "/images/work-cinder.jpg",
+    coverAlt: "Wind turbines beside a winding road under a bright sky",
+    meta: [
+      { label: "Role", value: "Design Lead" },
+      { label: "Timeline", value: "14 weeks" },
+      { label: "Team", value: "3 engineers, PM, data scientist" },
+      { label: "Platform", value: "Web + control-room wall" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            type: "p",
+            text: "Cinder's customers are regional energy utilities. Their control-room operators watch thousands of sensors across substations, lines and transformers, and when something goes wrong they have minutes â€” sometimes seconds â€” to decide what to do. The existing product showed them everything. That was the problem.",
+          },
+          {
+            type: "p",
+            text: "A normal afternoon produced around 1,200 alarms. Most were noise: duplicate readings, sensors reporting their own maintenance windows, a single fault echoing down a line and triggering twenty more. Operators had learned to scroll past the red â€” so when a genuinely serious alarm arrived, it looked exactly like the 300 before it.",
+          },
+          {
+            type: "quotes",
+            items: [
+              "I don't read the alarm list. I read the phone.",
+              "By the time the map is useful, a customer has already called us.",
+              "Everything is red, so nothing is red.",
+            ],
+          },
+          {
+            type: "p",
+            text: "The product wasn't failing because it lacked data. It was failing because it had never been designed around a decision.",
+          },
+        ],
+      },
+      {
+        heading: "Digging in",
+        blocks: [
+          {
+            type: "p",
+            text: "I spent the first three weeks in two control rooms, sitting behind operators on day and night shifts. I logged every alarm they acted on and every one they ignored, and asked them to talk me through the difference. A pattern showed up quickly:",
+          },
+          {
+            type: "points",
+            items: [
+              { lead: "Operators triage by consequence, not by sensor.", text: "â€œHow many customers could lose power?â€ mattered far more than which device fired." },
+              { lead: "Related alarms read as separate events.", text: "A single fault could appear as twenty rows, scattered across the list." },
+              { lead: "The map and the list lived in different tabs.", text: "Operators kept both open on separate monitors and matched them up by eye." },
+            ],
+          },
+          {
+            type: "p",
+            text: "With our data scientist, we prototyped a model that clustered related alarms into a single â€œincidentâ€ and estimated its impact. The design question became: how do you show one incident with confidence, without hiding the raw alarms operators are trained to trust?",
+          },
+        ],
+      },
+      {
+        heading: "What we built",
+        blocks: [
+          {
+            type: "p",
+            text: "The new triage view leads with incidents, ranked by estimated customer impact. Each card shows what happened, where, how sure the system is about the grouping and what's likely to happen next. One click expands it to reveal every underlying alarm, so nothing is ever hidden â€” just organised.",
+          },
+          { type: "image", src: "/images/cinder-1.jpg", alt: "A dark blue wave curling over", caption: "Triage view: incidents ranked by estimated customer impact." },
+          {
+            type: "p",
+            text: "We rebuilt the map to sit beside the list instead of behind a tab. Selecting an incident highlights the affected network; hovering a substation filters the list. For the control-room video wall we designed a â€œglance modeâ€ with a larger type scale, fewer colours and nothing that needs a mouse.",
+          },
+          {
+            type: "p",
+            text: "Colour got a strict budget. Red is reserved for incidents that need action now; everything else uses a calmer amber-to-grey scale. That change took four rounds of debate and one very convincing night-shift operator.",
+          },
+        ],
+      },
+      {
+        heading: "The results",
+        blocks: [
+          {
+            type: "p",
+            text: "In pre-release sessions with operators from two utilities, the triage view was the first screen they checked in the morning. They stopped reaching for the phone to confirm what was happening, and both pilot customers asked to move to company-wide rollouts.",
+          },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: median time from alarm to acknowledged incident, rows scanned per storm and pilot-to-rollout conversion.",
+          },
+          {
+            type: "quotes",
+            items: [
+              "It feels like someone finally sorted the post before handing it to me.",
+              "During the October storm I didn't need the phone once.",
+            ],
+          },
+          {
+            type: "p",
+            text: "My favourite result wasn't on a dashboard: operators started leaving the triage view on the big wall by default, instead of the old camera feed.",
+          },
+        ],
+      },
+      {
+        heading: "Constraints",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Safety first, always.", text: "Any change to how alarms appeared went through the utilities' own safety review. We designed with their compliance leads, not around them." },
+              { lead: "The raw list couldn't disappear.", text: "Regulations require operators to see every alarm, so grouping had to be additive and reversible." },
+              { lead: "Fourteen weeks, one release train.", text: "We shipped in three slices â€” grouping, map linking, glance mode â€” each usable on its own." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "In hindsight",
+        blocks: [
+          {
+            type: "p",
+            text: "I'd bring the data scientist into the control room earlier. Our first model grouped alarms by network topology, while operators thought in crews and districts. A day of shadowing together would have saved us a sprint.",
+          },
+          { type: "image", src: "/images/cinder-2.jpg", alt: "Soft white clouds over a blue sky", caption: "Glance mode for the control-room wall: larger type, fewer colours." },
+          {
+            type: "p",
+            text: "I'd also build a harness for replaying past storms sooner. Recreating a bad night on demand turned out to be the most persuasive design tool we had.",
+          },
+        ],
+      },
+      {
+        heading: "Takeaways",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Design for the decision, not the data.", text: "Operators ask â€œwhat do I do first?â€ Every screen should answer that before anything else." },
+              { lead: "Trust needs an escape hatch.", text: "People accepted automatic grouping because they could always open it up and see the raw truth underneath." },
+              { lead: "Calm is a feature.", text: "Taking colour away did more for urgency than adding it ever had." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "tallybird",
+    title: "Tallybird",
+    summary: "Turning quarterly tax dread into a two-minute Sunday check-in.",
+    proves: "a two-minute weekly habit builds trust in a number people used to avoid.",
+    tldr: [
+      { label: "Problem", value: "The tax estimate existed but almost nobody opened it until the payment was due, and most who did didn't believe the number." },
+      { label: "Role", value: "Senior Product Designer, 6 months, with four engineers and a PM." },
+      { label: "Solution", value: "A Sunday-night swipeable check-in that asks one question per card, plus a timeline showing what moved the estimate." },
+      { label: "Outcome", value: "Interviewees described the app as the first finance app they didn't feel guilty opening." },
+    ],
+    date: "2025-09-03",
+    tags: ["Fintech", "Mobile"],
+    accent: "ink",
+    cover: "/images/work-tallybird.jpg",
+    coverAlt: "A laptop and an open notebook on a wooden desk",
+    meta: [
+      { label: "Role", value: "Senior Product Designer" },
+      { label: "Timeline", value: "6 months" },
+      { label: "Team", value: "4 engineers, 1 PM, me" },
+      { label: "Platform", value: "iOS & Android" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            type: "p",
+            text: "Tallybird is a money app for freelancers: invoices, expenses and a running estimate of what you owe the tax office. When I joined, the estimate existed â€” but almost nobody looked at it. People ignored the app for months, then opened it in a panic the week their quarterly payment was due.",
+          },
+          {
+            type: "p",
+            text: "Support volume spiked four times a year like clockwork, with the same questions every time: Is this number right? Why did it change? Can I trust it enough to actually pay it?",
+          },
+          {
+            type: "quotes",
+            items: [
+              "I open the app when I'm already stressed, which is the worst time to learn a new screen.",
+              "The number goes up and I don't know why, so I don't believe it.",
+              "I just want someone to tell me I'm fine.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Digging in",
+        blocks: [
+          {
+            type: "p",
+            text: "Over three months I ran fortnightly interviews with 26 freelancers â€” designers, electricians, translators, a dog groomer. I asked them to show me their banking app, their notes app and the spreadsheet most of them kept â€œjust in caseâ€. Three things kept coming up:",
+          },
+          {
+            type: "points",
+            items: [
+              { lead: "The estimate had no story.", text: "It was a single number with no explanation of what had moved it." },
+              { lead: "Categorising expenses felt like homework.", text: "People put it off, which made the estimate wrong, which made them trust it less." },
+              { lead: "Nobody wanted a dashboard.", text: "They wanted a nudge at a sensible time and a quick way to say â€œyes, that's rightâ€." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What we built",
+        blocks: [
+          {
+            type: "p",
+            text: "We replaced the home dashboard with a weekly check-in: a short, swipeable stack of cards that arrives on Sunday evening. Each card asks one question â€” â€œWas this â‚¬42 at the hardware store a business expense?â€ â€” and most can be answered with a single tap. Two minutes, done.",
+          },
+          { type: "image", src: "/images/tallybird-1.jpg", alt: "Hands holding a phone above a laptop keyboard", caption: "Weekly check-in: one question per swipeable card." },
+          {
+            type: "p",
+            text: "The tax estimate got a timeline. Tap the number and you see what changed it this week, in plain language: â€œUp â‚¬180 because you invoiced Studio Nine.â€ For the first time, the number had a memory.",
+          },
+          {
+            type: "p",
+            text: "We also added a â€œsafe to spendâ€ figure beside the estimate, which turned out to be what people really wanted to know. Tax stopped being a scary number and became a line in a budget.",
+          },
+        ],
+      },
+      {
+        heading: "The results",
+        blocks: [
+          {
+            type: "p",
+            text: "People who used the check-in described the tax number as something they could finally explain, and several said they paid without calling their accountant for the first time.",
+          },
+          {
+            type: "quotes",
+            items: [
+              "It's the only finance app I don't feel guilty opening.",
+              "I paid my tax bill in October without calling my accountant. First time ever.",
+            ],
+          },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: weekly active usage, check-in completion rate, expenses categorised before the deadline and tax-season support tickets.",
+          },
+        ],
+      },
+      {
+        heading: "Constraints",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Regulated advice.", text: "We could explain numbers but never tell anyone what to do with their money â€” which shaped every line of copy." },
+              { lead: "Two platforms, one small team.", text: "Every pattern had to feel native on iOS and Android without doubling the build." },
+              { lead: "Existing users.", text: "Thousands of people knew the old dashboard, so we ran both side by side for six weeks and let people switch." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "In hindsight",
+        blocks: [
+          {
+            type: "p",
+            text: "We launched check-ins on Sunday evening because that's when our interviewees said they did admin. For a big chunk of users â€” tradespeople especially â€” Monday morning worked far better. I'd make timing a setting from day one instead of learning it from analytics.",
+          },
+          { type: "image", src: "/images/tallybird-2.jpg", alt: "A pour-over coffee setup on a cafÃ© counter", caption: "Estimate timeline: every change written in plain language." },
+        ],
+      },
+      {
+        heading: "Takeaways",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Rhythm beats features.", text: "A small, predictable habit did more than any new screen." },
+              { lead: "Numbers need narratives.", text: "People trust a figure when they can see what moved it." },
+              { lead: "Answer the real question.", text: "Users asked about tax. What they meant was â€œam I okay?â€" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "dockhand",
+    title: "Dockhand",
+    summary: "Giving a 40-person warehouse floor one screen everyone actually trusts.",
+    proves: "designing for the physical context of a warehouse beats a generic dashboard.",
+    tldr: [
+      { label: "Problem", value: "A whiteboard ran the warehouse floor, and nobody could trust it by mid-afternoon, so pickers asked a supervisor instead." },
+      { label: "Role", value: "Founding Designer, 5 months, with two engineers and the founder." },
+      { label: "Solution", value: "A rugged tablet app showing exactly one next pick, with a supervisor dashboard that borrows the board's drag-to-reprioritise model." },
+      { label: "Outcome", value: "Pickers stopped walking to check the board, and two more warehouses signed up after visiting." },
+    ],
+    date: "2024-01-22",
+    tags: ["Logistics", "0 â†’ 1"],
+    accent: "tangerine",
+    cover: "/images/work-dockhand.jpg",
+    coverAlt: "A rail freight yard at sunset",
+    meta: [
+      { label: "Role", value: "Founding Designer" },
+      { label: "Timeline", value: "5 months" },
+      { label: "Team", value: "2 engineers, founder, me" },
+      { label: "Platform", value: "Tablet + web" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            type: "p",
+            text: "Dockhand started with a founder who'd run warehouses for a decade and a simple observation: the most important system in most small warehouses is a whiteboard. Orders, priorities, who's on which aisle, which truck is late â€” all in marker, rubbed out and rewritten several times a shift.",
+          },
+          {
+            type: "p",
+            text: "The whiteboard worked because everyone could see it. It failed because nobody could trust it. By mid-afternoon it was a layer cake of half-erased decisions, and pickers had learned to ask a supervisor instead of looking.",
+          },
+          {
+            type: "quotes",
+            items: [
+              "The board says aisle 12. Kev says aisle 4. I go with Kev.",
+              "I spend half my shift walking to find out what I'm meant to be doing.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Digging in",
+        blocks: [
+          {
+            type: "p",
+            text: "I spent my first month on the warehouse floor with a clipboard and a pair of steel-capped boots. I shadowed pickers, packers and both shift supervisors, and timed everything â€” including walks to the board, which added up to about 40 minutes per person per shift.",
+          },
+          {
+            type: "points",
+            items: [
+              { lead: "Gloves change everything.", text: "Pickers wear thick gloves and carry scanners, so small tap targets were a non-starter." },
+              { lead: "Nobody reads in a warehouse.", text: "People glance. Anything that took more than a second to parse was ignored." },
+              { lead: "Plans change fast.", text: "Priorities shifted every time a truck was early or late, and the system had to keep up." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What we built",
+        blocks: [
+          {
+            type: "p",
+            text: "A rugged tablet app, mounted on every trolley, that shows exactly one thing: the next pick. Big type, huge buttons, aisle colours that match the paint on the floor. Swipe to confirm and the next pick slides in.",
+          },
+          { type: "image", src: "/images/dockhand-1.jpg", alt: "Parallel railway tracks running between concrete walls", caption: "Trolley tablet: one next-pick, large targets, aisle colours." },
+          {
+            type: "p",
+            text: "For supervisors, a web dashboard that replaced the whiteboard â€” deliberately designed to feel like one. Drag an order to reprioritise it and every trolley updates within seconds. We even kept a handwritten font for notes, because supervisors said it made the screen feel like theirs.",
+          },
+          {
+            type: "p",
+            text: "And we kept one big screen on the wall, in the same spot as the old board. Old habits are worth respecting when they're load-bearing.",
+          },
+        ],
+      },
+      {
+        heading: "The results",
+        blocks: [
+          {
+            type: "p",
+            text: "At the first site to go live, pickers stopped walking to â€œcheck the boardâ€ and seemed to trust what was on the trolley screen. Two more warehouses signed up after visiting.",
+          },
+          {
+            type: "quotes",
+            items: ["It's the board, but it doesn't lie.", "New starters are useful on day one now."],
+          },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: walks to the board per shift, picks per hour and mis-pick rate.",
+          },
+        ],
+      },
+      {
+        heading: "Constraints",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Terrible Wi-Fi.", text: "Whole aisles had no signal, so the tablet app had to work offline and sync gracefully." },
+              { lead: "Five months to first customer.", text: "A founder's savings account is a very motivating project plan." },
+              { lead: "No training budget.", text: "If it needed a manual, it had failed." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "In hindsight",
+        blocks: [
+          {
+            type: "p",
+            text: "I designed the supervisor dashboard for a 27-inch monitor. Most supervisors ended up using it on their phones while walking the floor. The mobile-first pass arrived three months later than it should have.",
+          },
+          { type: "image", src: "/images/dockhand-2.jpg", alt: "Blurred cyclists riding past in black and white", caption: "Supervisor dashboard: drag orders to reprioritise the floor." },
+        ],
+      },
+      {
+        heading: "Takeaways",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Go where the work is.", text: "A month on the floor taught me more than any number of remote calls could have." },
+              { lead: "Respect the old tool.", text: "The whiteboard was a design spec in disguise." },
+              { lead: "Design for gloves.", text: "Physical context is part of the interface." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "loam",
+    title: "Loam",
+    summary: "Getting research out of slide decks and into the rooms where decisions happen.",
+    proves: "structure and shareable clips turn a research archive into something teams actually use.",
+    tldr: [
+      { label: "Problem", value: "Research was stored faithfully and surfaced almost nothing, so findings vanished after one slide deck." },
+      { label: "Role", value: "Product Designer, 10 weeks, with two engineers and a researcher." },
+      { label: "Solution", value: "A light shared tag taxonomy, a highlight-reel builder and embeddable insight cards for Slack and Jira." },
+      { label: "Outcome", value: "Highlight reels became the most-shared object in the product, opening roadmap reviews." },
+    ],
+    date: "2023-03-14",
+    tags: ["B2B SaaS", "Design System"],
+    accent: "lilac",
+    cover: "/images/work-loam.jpg",
+    coverAlt: "Dozens of book pages laid out in a grid",
+    meta: [
+      { label: "Role", value: "Product Designer" },
+      { label: "Timeline", value: "10 weeks" },
+      { label: "Team", value: "2 engineers, 1 researcher" },
+      { label: "Platform", value: "Web" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        blocks: [
+          {
+            type: "p",
+            text: "Loam is a research repository for product teams â€” a home for interview recordings, notes and insights. Its customers all had the same complaint: they were doing great research, then watching it vanish. A study would be presented once, as a sixty-slide deck, and never opened again.",
+          },
+          {
+            type: "p",
+            text: "Loam's first version stored everything faithfully and surfaced almost nothing. Search returned walls of transcript. Tags were free text, so one team had â€œonboardingâ€, â€œon-boardingâ€, â€œOnboardingâ€ and â€œfirst runâ€ all meaning the same thing.",
+          },
+          {
+            type: "quotes",
+            items: [
+              "I know we interviewed someone about this last year. I just can't find it.",
+              "Nobody outside research ever logs in.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Digging in",
+        blocks: [
+          {
+            type: "p",
+            text: "I interviewed researchers, but also the people researchers were trying to reach: PMs, engineers, designers and one very busy VP of product. The gap was clear â€” researchers wanted a library, everyone else wanted a highlight reel.",
+          },
+          {
+            type: "points",
+            items: [
+              { lead: "Tags needed structure.", text: "A light, shared taxonomy with suggestions beat both free-text chaos and a rigid hierarchy." },
+              { lead: "Evidence beats summaries.", text: "A twenty-second clip of a real user persuaded stakeholders far more than a paragraph about them." },
+              { lead: "Research needed to travel.", text: "Insights had to show up where decisions happen â€” in Slack, in Jira, in product reviews." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What we built",
+        blocks: [
+          {
+            type: "p",
+            text: "A tagging model with suggested tags, merge tools and a gentle nudge whenever someone tried to create a near-duplicate. A highlight-reel builder that turns tagged clips into a shareable two-minute story. And embeddable insight cards that unfurl in Slack and Jira with the clip, the quote and a link back to the source.",
+          },
+          { type: "image", src: "/images/loam-1.jpg", alt: "An open book lying on a table", caption: "Tag taxonomy with suggested tags and duplicate nudges." },
+          {
+            type: "p",
+            text: "Underneath it all I built Loam's first component library, so two engineers could ship new views without a designer in every stand-up.",
+          },
+        ],
+      },
+      {
+        heading: "The results",
+        blocks: [
+          {
+            type: "p",
+            text: "Highlight reels became the most-shared object in the product, and two customers told us they now open every roadmap review with one.",
+          },
+          { type: "quotes", items: ["Our PMs quote users now. Actual users, with names."] },
+          {
+            type: "p",
+            text: "What I'd measure if shipped: monthly viewers outside the research team, reels shared per month and how often insights are cited in roadmap decisions.",
+          },
+        ],
+      },
+      {
+        heading: "Constraints",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Ten weeks, on contract.", text: "I had to leave behind a system the team could run without me." },
+              { lead: "Messy legacy data.", text: "Years of inconsistent tags had to be migrated, not wiped." },
+              { lead: "Sensitive recordings.", text: "Every sharing feature needed permission controls researchers trusted." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "In hindsight",
+        blocks: [
+          {
+            type: "p",
+            text: "I'd document the component library more generously. It was used â€” and occasionally misused â€” long after I left, and a few more usage notes would have gone a long way.",
+          },
+          { type: "image", src: "/images/loam-2.jpg", alt: "Parcels tied with string beside old photographs and a pen", caption: "Highlight-reel builder: tagged clips into a shareable story." },
+        ],
+      },
+      {
+        heading: "Takeaways",
+        blocks: [
+          {
+            type: "points",
+            items: [
+              { lead: "Design for the second audience.", text: "The people who consume research matter as much as the people who produce it." },
+              { lead: "Structure should feel like help.", text: "Good suggestions beat strict rules." },
+              { lead: "Leave the team stronger.", text: "On a contract, the system you leave behind is the real deliverable." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function getNextProject(slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i + 1) % projects.length];
+}
+
+===== site.ts =====
+
+/**
+ * Site-wide copy and brand settings.
+ *
+ * This is the file to edit when you re-skin the template for a new person or
+ * studio. Every page reads its words from here or from projects.ts, so the
+ * components never need to change for a rebrand.
+ */
+
+import type { IconName } from "@/components/ui/Icon";
+
+export type Accent = "cobalt" | "lime" | "tangerine" | "lilac" | "ink";
+
+export const site = {
+  name: "Dev Sharma",
+  firstName: "Dev",
+  role: "Multimedia Designer",
+  location: "Meerut, IN",
+  timeZone: "Asia/Kolkata",
+  cityLabel: "Meerut",
+  email: "inform.devsharma@gmail.com",
+  phone: "",
+  url: "https://devsharma.studio",
+  description:
+    "Dev Sharma is a multimedia designer in India specialising in visual design, motion graphics, video editing, UI/UX and branding for clients across India and the United States.",
+  avatar: "/images/avatar.jpg",
+  availability: "Open to remote opportunities",
+  copyright: "Dev Sharma",
+  builtIn: "Designed & built in India",
+};
+
+export const nav = [
+  { label: "Home", href: "/", icon: "home" },
+  { label: "About", href: "/about", icon: "spark" },
+  { label: "Work", href: "/work", icon: "folder" },
+  { label: "Services", href: "/services", icon: "stack" },
+] as const;
+
+export const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/howdevsharma", icon: "linkedin" },
+  { label: "Instagram", href: "https://www.instagram.com/howdevsharma", icon: "instagram" },
+  { label: "Discord", href: "https://discord.gg/W4CS4DPgKh", icon: "discord" },
+] as const;
+
+/** Greetings typed out by the first-visit preloader. */
+export const greetings = ["Namaste!", "Hello!", "Sat Sri Akal!"];
+
+export const home = {
+  hero: {
+    kicker: "hi, i'm",
+    tagline: "Multimedia and product designer for founders and lean teams.",
+    notes: [
+      { text: "Now: building at Devverse", accent: "lime" as Accent },
+      { text: "Design support for lean teams", accent: "lilac" as Accent },
+    ],
+    tags: [
+      { text: "Multimedia Designer", accent: "tangerine" as Accent },
+      { text: "Meerut, IN", accent: "cobalt" as Accent },
+    ],
+    pins: [
+      { comment: "those reels are fire" },
+      { comment: "ok this clock is neat" },
+    ],
+    cta: "Say hello",
+  },
+  intro: {
+    scribble: "the short version",
+    label: "quick intro",
+    // Each phrase is followed by an inline sticker: "avatar" | "knot" | "wave".
+    statement: [
+      { text: "I'm Dev", media: "avatar" },
+      { text: "a multimedia designer who gives lean teams sharper visuals, motion", media: "knot" },
+      { text: "and interfaces that move work forward", media: "wave" },
+    ],
+    polaroids: [
+      { src: "/images/portrait.jpg", caption: "that's me", alt: "Dev working at his desk" },
+      { src: "/images/workspace.jpg", caption: "the setup", alt: "Overhead view of a creative workspace" },
+    ],
+    skills: [
+      { label: "Visual Design", accent: "tangerine" as Accent, icon: "grid" as IconName },
+      { label: "Motion & Video", accent: "cobalt" as Accent, icon: "bolt" as IconName },
+      { label: "UI/UX Design", accent: "lilac" as Accent, icon: "blocks" as IconName },
+      { label: "Brand Identity", accent: "lime" as Accent, icon: "compass" as IconName },
+    ],
+  },
+  featured: {
+    scribble: "peek inside!",
+    titleTop: "Selected",
+    titleBottom: "Work",
+    note: "Projects where design, motion and branding came together.",
+  },
+};
+
+export const about = {
+  sections: [
+    { id: "bio", label: "Bio", icon: "flower" as IconName },
+    { id: "values", label: "Values", icon: "squares" as IconName },
+    { id: "path", label: "Path", icon: "star" as IconName },
+  ],
+  title: "About",
+  bio: {
+    label: "The long version",
+    statement: home.intro.statement,
+    paragraphs: [
+      "I help founders and lean teams turn unfinished ideas into visual work they can use: brand systems, motion, content and interfaces with a clear job to do.",
+      "That means fewer rounds spent debating taste, faster handoffs and visuals that make the product easier to understand, trust and choose - from a Reel for a San Diego marketing team to an interface for a product company in India.",
+    ],
+    notes: [
+      "I run Devverse from Meerut, partnering with founders and small teams that need a creative partner who can find the signal, make the work and keep momentum through delivery.",
+      "I hold a BCA from Chaudhary Charan Singh University and a Diploma in Graphic Design & Video Editing from Arena Animation. I speak English, Hindi and Punjabi.",
+    ],
+    polaroid: { src: "/images/portrait-2.jpg", caption: "that's me", alt: "Dev Sharma portrait" },
+  },
+  values: {
+    label: "How I think",
+    tag: "My values",
+    items: [
+      {
+        title: "Clarity over decoration",
+        body: "Every element should earn its place. I strip away what doesn't serve the message until the design communicates instantly â€” no filler, no fluff.",
+        note: "simple hits harder.",
+        accent: "cobalt" as Accent,
+      },
+      {
+        title: "Context shapes craft",
+        body: "A LinkedIn carousel isn't an Instagram Reel. A warehouse dashboard isn't a landing page. I design for where the work actually lives â€” platform, audience and intent.",
+        note: "know your canvas!",
+        accent: "tangerine" as Accent,
+      },
+      {
+        title: "Show up and deliver",
+        body: "No missed deadlines, no surprises. I communicate early, ask the right questions, and hand off work that's ready to use â€” whether the client is in Meerut or Houston.",
+        note: "trust is the product.",
+        accent: "lime" as Accent,
+      },
+      {
+        title: "Motion tells the story",
+        body: "A well-timed transition, a smooth edit, a kinetic title card â€” motion turns static ideas into things people actually feel and remember.",
+        note: "make it move.",
+        accent: "lilac" as Accent,
+      },
+    ],
+  },
+  path: {
+    label: "Where I've been",
+    tag: "My path",
+    items: [
+      {
+        company: "Devverse",
+        logo: "flame" as IconName,
+        role: "Founder & Creative Lead",
+        body: "Leading independent creative projects and client work across visual design, branding, social media content, motion graphics and digital design â€” including international clients DevCommX (San Diego) and Kemboi Financial Agency (Houston).",
+        dates: "2022 â€“ Now",
+        current: true,
+      },
+      {
+        company: "DevCommX",
+        logo: "send" as IconName,
+        role: "Graphic Designer & Video Editor",
+        body: "Created Instagram Reels and LinkedIn carousel content for the US market. Produced creative assets supporting a marketing team that consistently exceeded 200+ client meetings per month.",
+        dates: "Sep 2025 â€“ Dec 2025",
+      },
+      {
+        company: "Global Matrix Solution",
+        logo: "grid" as IconName,
+        role: "UX/UI Designer",
+        body: "Designed user experiences and interfaces for web and mobile products. Worked on user research, wireframes, interaction flows and interactive prototypes.",
+        dates: "Jan 2025 â€“ Jun 2025",
+      },
+      {
+        company: "Saffron Chariot Technologies",
+        logo: "star" as IconName,
+        role: "Graphic Designer & Video Editor",
+        body: "Created business infographics, social media content and video assets for digital campaigns. Contributed to creative direction across multi-platform projects including client content for Kemboi Financial Agency, Houston.",
+        dates: "Nov 2022 â€“ Dec 2023",
+      },
+      {
+        company: "DigiFi Studios",
+        logo: "bolt" as IconName,
+        role: "Social Media Designer",
+        body: "Designed social media advertisements, banners and campaign assets for multiple brands. Focused on digital marketing creatives and conversion-oriented visual content.",
+        dates: "Feb 2022 â€“ Nov 2022",
+      },
+    ],
+  },
+};
+
+export const contactCta = {
+  title: "Say hello",
+  body: "I work best with founders and lean teams who need clearer visual decisions, faster production and work that supports growth.",
+  comment:
+    "Open to remote opportunities and freelance projects â€” let's make something great.",
+  reactions: 3,
+  button: "Get in touch",
+};
+
+export const services = {
+  badge: "Open to work",
+  title: ["How", "I", "help"],
+  intro:
+    "I give founders and lean teams the visual clarity to explain, launch and grow without slowing down for a large agency process.",
+  cta: "Start a project",
+  scribble: "the menu",
+  items: [
+    {
+      title: "Visual & Brand Design",
+      body: "A focused identity and a practical visual system so every launch, post and pitch looks like it came from the same confident company.",
+      chips: ["Brand Identity", "Social Media Design", "Campaign Design", "Infographics", "Marketing Creatives"],
+      accent: "lilac" as Accent,
+    },
+    {
+      title: "Motion & Video",
+      body: "Motion and edits that make the point quickly, hold attention and give your team more useful content from every idea.",
+      chips: ["Video Editing", "Motion Graphics", "Reels & Short-form", "Creative Direction", "After Effects & Premiere"],
+      accent: "tangerine" as Accent,
+    },
+    {
+      title: "UI/UX Design",
+      body: "Clear flows and interfaces that help people understand the product sooner and help your team ship with fewer translation gaps.",
+      chips: ["UI Design", "UX Flows", "Wireframing", "Prototyping", "Responsive Interfaces"],
+      accent: "lime" as Accent,
+    },
+    {
+      title: "Creative Direction",
+      body: "A steady creative point of view across campaigns, content and product moments, so growth does not make the brand feel scattered.",
+      chips: ["Art Direction", "Content Strategy", "Multi-platform Campaigns", "Design Systems", "Visual Storytelling"],
+      accent: "cobalt" as Accent,
+    },
+  ],
+  process: {
+    title: ["The", "Process"],
+    steps: [
+      {
+        title: "Listen",
+        body: "I start by understanding the brand, the audience and the goals â€” before opening any design tool.",
+        icon: "ear" as IconName,
+        accent: "cobalt" as Accent,
+      },
+      {
+        title: "Explore",
+        body: "Moodboards, references and rough concepts. We align on direction before committing to polish.",
+        icon: "search" as IconName,
+        accent: "tangerine" as Accent,
+      },
+      {
+        title: "Create",
+        body: "High-fidelity designs, edits and animations â€” refined until every detail feels intentional.",
+        icon: "pencil" as IconName,
+        accent: "lilac" as Accent,
+      },
+      {
+        title: "Deliver",
+        body: "Final assets, exports and files â€” organised, on time and ready to publish.",
+        icon: "rocket" as IconName,
+        accent: "lime" as Accent,
+      },
+    ],
+  },
+  toolkit: {
+    title: "Toolkit",
+    groups: [
+      {
+        label: "Design",
+        accent: "tangerine" as Accent,
+        items: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "CorelDRAW", "Affinity Suite"],
+      },
+      {
+        label: "Motion & Video",
+        accent: "cobalt" as Accent,
+        items: ["Adobe After Effects", "Adobe Premiere Pro", "DaVinci Resolve"],
+      },
+      {
+        label: "UI/UX",
+        accent: "lime" as Accent,
+        items: ["Wireframing", "Prototyping", "Design Systems", "Responsive Interfaces"],
+      },
+      {
+        label: "Strategy",
+        accent: "lilac" as Accent,
+        items: ["Brand Identity", "Art Direction", "Content Strategy", "Campaign Design"],
+      },
+    ],
+  },
+  faq: {
+    title: "FAQ",
+    items: [
+      {
+        q: "Do you work with international clients?",
+        a: "Yes â€” I've worked with clients in San Diego and Houston alongside Indian teams. Remote collaboration is something I do every day.",
+        accent: "cobalt" as Accent,
+      },
+      {
+        q: "What kind of projects do you take on?",
+        a: "Anything from a single set of social media creatives to full brand identity, motion graphics packages and UI/UX design for web and mobile products.",
+        accent: "tangerine" as Accent,
+      },
+      {
+        q: "How do projects usually start?",
+        a: "With a short call or message to understand what you need, your timeline and your budget. From there I'll share a clear scope and we get moving.",
+        accent: "lime" as Accent,
+      },
+      {
+        q: "Do you do front-end development too?",
+        a: "I focus on design, but I understand responsive interfaces and can hand off specs that developers can implement directly.",
+        accent: "lilac" as Accent,
+      },
+    ],
+  },
+};
+
+export const contact = {
+  scribble: "leave a note",
+  title: "Say hi",
+  steps: [
+    {
+      name: "message",
+      label: "What are you working on?",
+      placeholder: "A brand, a video, some reels, a wild ideaâ€¦",
+      type: "textarea",
+    },
+    {
+      name: "email",
+      label: "Where can I reach you?",
+      placeholder: "you@company.com",
+      type: "email",
+    },
+  ],
+  success: "Got it! I'll reply within two working days.",
+  aside: "open to remote work!",
+  polaroids: [
+    { src: "/images/contact-1.jpg", caption: "creative hours", alt: "Person working at a creative desk" },
+    { src: "/images/contact-2.jpg", caption: "big ideas", alt: "Bright, colourful creative workspace" },
+  ],
+};

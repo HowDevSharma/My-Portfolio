@@ -25,13 +25,13 @@ export default function HomePage() {
             <SplitTitle
               as="h2"
               text={featured.titleTop}
-              className="text-[clamp(3.25rem,11vw,9.5rem)]"
+              className="text-[clamp(2.5rem,11vw,9.5rem)]"
             />
             <SplitTitle
               as="p"
               text={featured.titleBottom}
               delay={0.3}
-              className="text-[clamp(3.25rem,11vw,9.5rem)] text-cobalt"
+              className="text-[clamp(2.5rem,11vw,9.5rem)] text-cobalt"
             />
           </div>
           <Pop rotate={-3} delay={0.3} className="mt-8">

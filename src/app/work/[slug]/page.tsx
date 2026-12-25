@@ -40,9 +40,9 @@ export default async function CaseStudyPage(props: RouteProps) {
       <Ruler />
       <article>
         <header className="shell grid gap-12 pt-14 sm:pt-20 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <div>
+          <div className="min-w-0">
             <DateLabel className="text-ink-2">{formatDate(project.date)}</DateLabel>
-            <SplitTitle text={project.title} className="mt-5 text-[clamp(3.25rem,10vw,8rem)]" />
+            <SplitTitle text={project.title} className="mt-5 text-[clamp(1.875rem,8.5vw,8rem)]" />
             <Reveal delay={0.3}>
               <p className="mt-6 max-w-lg text-xl leading-snug text-ink-2 sm:text-2xl">{project.summary}</p>
               <div className="mt-6 flex flex-wrap gap-2 pt-2">
@@ -52,7 +52,7 @@ export default async function CaseStudyPage(props: RouteProps) {
               </div>
             </Reveal>
           </div>
-          <dl className="grid grid-cols-2 gap-3 sm:gap-4">
+          <dl className="min-w-0 grid grid-cols-2 gap-3 sm:gap-4">
             {project.meta.map((m, i) => (
               <Pop key={m.label} rotate={noteTilt[i]} delay={0.2 + i * 0.08}>
                 <div className={cn("h-full p-4 shadow-[0_8px_20px_-12px_rgb(22_20_15/0.45)]", accents[noteAccents[i]].soft)}>

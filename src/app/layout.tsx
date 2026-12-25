@@ -4,6 +4,7 @@ import { Caveat, JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/googl
 import { site } from "@/content/site";
 import { Nav } from "@/components/layout/Nav";
 import { Cursor, Preloader, SmoothScroll, preloaderScript } from "@/components/layout/chrome";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const display = Syne({
@@ -46,7 +47,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf5eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#121316" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -57,6 +61,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
       </head>
       <body>

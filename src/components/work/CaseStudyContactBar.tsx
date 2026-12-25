@@ -20,7 +20,7 @@ export function CaseStudyContactBar() {
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`mailto:${site.email}`}
-            className="label flex h-10 items-center gap-2 border border-line px-3 text-[12px] text-ink transition-colors hover:bg-paper"
+            className="label flex h-11 items-center gap-2 border border-line px-3 text-[12px] text-ink transition-colors hover:bg-paper"
           >
             <Icon name="mail" size={14} />
             {site.email}
@@ -36,7 +36,7 @@ export function CaseStudyContactBar() {
                 window.location.href = `mailto:${site.email}`;
               }
             }}
-            className="label flex h-10 items-center gap-2 bg-ink px-3 text-[12px] text-paper transition-colors hover:bg-cobalt hover:text-white"
+            className="label flex h-11 items-center gap-2 bg-ink px-3 text-[12px] text-paper transition-colors hover:bg-cobalt hover:text-on-cobalt"
             aria-label="Copy email address"
           >
             <Icon name="pencil" size={13} />
@@ -47,7 +47,7 @@ export function CaseStudyContactBar() {
               href={linkedin.href}
               target="_blank"
               rel="noreferrer"
-              className="label flex h-10 items-center gap-2 border border-line px-3 text-[12px] text-ink transition-colors hover:bg-paper"
+              className="label flex h-11 items-center gap-2 border border-line px-3 text-[12px] text-ink transition-colors hover:bg-paper"
             >
               <Icon name="linkedin" size={14} />
               LinkedIn

@@ -52,7 +52,7 @@ export default function ContactPage() {
               <li key={s.label}>
                 <a
                   href={s.href}
-                  className="label flex w-24 flex-col items-center gap-2 rounded-xl py-3 text-[11px] transition-colors hover:bg-lime sm:w-28"
+                  className="label flex w-24 flex-col items-center gap-2 rounded-xl py-3 text-[11px] transition-colors hover:bg-lime hover:text-on-lime sm:w-28"
                 >
                   <Icon name={s.icon} size={20} />
                   {s.label}

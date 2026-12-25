@@ -59,12 +59,12 @@ function CtaPanel() {
         <circle cx="1030" cy="150" r="70" fill="var(--color-tangerine)" />
       </svg>
       <div className="grid min-h-[20rem] place-items-center p-6 sm:min-h-[26rem]">
-        <span className="flex items-center gap-2 border-[3px] border-ink bg-lime p-2 shadow-[6px_6px_0_var(--color-ink)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-2deg] sm:gap-4 sm:p-3">
-          <span className="grid size-10 place-items-center bg-ink text-lime sm:size-16">
+        <span className="flex items-center gap-2 border-[3px] border-ink bg-lime p-2 text-on-lime shadow-[6px_6px_0_var(--color-ink)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-2deg] sm:gap-4 sm:p-3">
+          <span className="grid size-10 place-items-center bg-ink text-lime-on-ink sm:size-16">
             <Icon name="send" size={24} />
           </span>
           <span className="display px-1 text-[clamp(1.5rem,5.5vw,4.5rem)]">{contactCta.button}</span>
-          <span className="grid size-10 place-items-center bg-ink text-lime sm:size-16">
+          <span className="grid size-10 place-items-center bg-ink text-lime-on-ink sm:size-16">
             <Icon name="arrowUpRight" size={24} />
           </span>
         </span>
@@ -126,7 +126,7 @@ export function Footer() {
                 key={s.label}
                 href={s.href}
                 aria-label={s.label}
-                className="grid size-10 place-items-center bg-card ring-1 ring-line transition-colors hover:bg-lime"
+                className="grid size-10 place-items-center bg-card ring-1 ring-line transition-colors hover:bg-lime hover:text-on-lime"
               >
                 <Icon name={s.icon} size={18} />
               </a>

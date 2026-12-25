@@ -67,7 +67,7 @@ export function ProcessScroller({ title, steps }: { title: string[]; steps: Step
   const pinned = !reduce && distance > 0;
 
   const heading = (
-    <h2 className="display shrink-0 pr-6 text-[clamp(3rem,8vw,7rem)]">
+    <h2 className="display shrink-0 pr-6 text-[clamp(2rem,8vw,7rem)]">
       {title.map((t) => (
         <span key={t} className="block">
           {t}

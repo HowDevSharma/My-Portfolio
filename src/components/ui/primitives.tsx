@@ -66,7 +66,7 @@ export function StickyNote({
   rotate?: number;
   className?: string;
 }) {
-  const bg = accent === "butter" ? "bg-butter" : accents[accent].soft;
+  const bg = accent === "butter" ? "bg-butter text-[#191714]" : accents[accent].soft;
   return (
     <div
       className={cn("px-4 py-3 text-[15px] leading-snug shadow-[0_8px_20px_-12px_rgb(22_20_15/0.45)]", bg, className)}
@@ -181,7 +181,7 @@ export function CtaButton({
       )}
       {...rest}
     >
-      <span className="grid size-9 place-items-center overflow-hidden border-2 border-paper/10 bg-lime text-ink">
+      <span className="grid size-9 place-items-center overflow-hidden border-2 border-paper/10 bg-lime text-on-lime">
         <Icon
           name={icon}
           size={16}

@@ -57,7 +57,7 @@ const validateMessage = () => {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="relative w-full max-w-md bg-butter p-5 text-left shadow-[0_18px_40px_-22px_rgb(22_20_15/0.55)]"
+      className="on-butter relative w-full max-w-md bg-butter p-5 text-left shadow-[0_18px_40px_-22px_rgb(22_20_15/0.55)]"
     >
       {/* Honeypot field for spam prevention */}
       <div className="absolute overflow-hidden -z-10 opacity-0 w-0 h-0" aria-hidden="true">
@@ -120,7 +120,7 @@ const validateMessage = () => {
             className="flex items-start gap-3 py-6"
             role="status"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-lime">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-lime-on-ink">
               <Icon name="check" size={18} />
             </span>
             <p className="text-lg leading-snug">{contact.success}</p>
@@ -149,7 +149,7 @@ const validateMessage = () => {
           <button
             type="submit"
             disabled={sending}
-            className="label flex items-center gap-2 bg-ink px-3.5 py-2.5 text-[11px] text-paper transition-colors hover:bg-cobalt disabled:opacity-60"
+            className="label flex items-center gap-2 bg-ink px-3.5 py-2.5 text-[11px] text-paper transition-colors hover:bg-cobalt hover:text-on-cobalt disabled:opacity-60"
           >
             {step === 0 ? "Next" : sending ? "Sending…" : "Send"} ({step + 1}/{total})
             <Icon name={step === 0 ? "arrowRight" : "send"} size={12} />

@@ -9,6 +9,7 @@ import { nav, site, socials } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/primitives";
+import { ThemeToggle } from "./ThemeToggle";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -16,7 +17,7 @@ function isActive(pathname: string, href: string) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("relative grid size-8 place-items-center bg-lime text-ink", className)} aria-hidden="true">
+    <span className={cn("relative grid size-8 place-items-center bg-lime text-on-lime", className)} aria-hidden="true">
       <span className="display text-[11px] font-extrabold tracking-[-0.12em]">DS</span>
     </span>
   );
@@ -37,14 +38,14 @@ function CopyChip({ short, value, label }: { short: string; value: string; label
           window.location.href = short === "EM" ? `mailto:${value}` : `tel:${value.replace(/\s/g, "")}`;
         }
       }}
-      className="group relative grid size-8 place-items-center rounded-full bg-paper font-mono text-[11px] ring-1 ring-line transition-colors hover:bg-cobalt hover:text-white"
+      className="group relative grid size-8 place-items-center rounded-full bg-paper font-mono text-[11px] ring-1 ring-line transition-colors hover:bg-cobalt hover:text-on-cobalt"
       aria-label={`Copy ${label}: ${value}`}
     >
       {short}
       <span
         role="status"
         className={cn(
-          "label pointer-events-none absolute top-[calc(100%+10px)] right-0 bg-cobalt px-3 py-2.5 whitespace-nowrap text-white opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+          "label pointer-events-none absolute top-[calc(100%+10px)] right-0 bg-cobalt px-3 py-2.5 whitespace-nowrap text-on-cobalt opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100",
           copied ? "translate-y-0 opacity-100" : "-translate-y-1",
         )}
       >
@@ -87,7 +88,7 @@ export function Nav() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "label flex items-center gap-2 px-4 text-[12px] transition-colors",
-                    active ? "bg-lime" : "hover:bg-paper",
+                    active ? "bg-lime text-on-lime" : "hover:bg-paper",
                   )}
                 >
                   <Icon name={item.icon} size={15} />
@@ -99,6 +100,7 @@ export function Nav() {
 
           <div className="ml-auto flex items-center gap-2 pr-3 sm:pr-4">
             <div className="hidden items-center gap-2 lg:flex">
+              <ThemeToggle />
               <CopyChip short="EM" value={site.email} label="email" />
               <Avatar size={32} className="mx-1 ring-line" />
               <Link
@@ -118,7 +120,7 @@ export function Nav() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="label flex h-9 items-center gap-2.5 border-[1.5px] border-ink px-3 text-[13px] lg:hidden"
+              className="label flex h-11 items-center gap-2.5 border-[1.5px] border-ink px-3 text-[13px] lg:hidden"
             >
               {open ? "Close" : "Menu"}
               <Icon name={open ? "close" : "menu"} size={16} />
@@ -168,7 +170,7 @@ export function Nav() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="label flex h-12 items-center justify-between bg-ink px-4 text-[13px] text-paper transition-colors hover:bg-cobalt hover:text-white"
+                className="label flex h-12 items-center justify-between bg-ink px-4 text-[13px] text-paper transition-colors hover:bg-cobalt hover:text-on-cobalt"
               >
                 Let&apos;s talk
                 <Icon name="send" size={15} />
@@ -176,7 +178,8 @@ export function Nav() {
               <a href={`mailto:${site.email}`} className="label flex items-center gap-2 text-[13px]">
                 <Icon name="mail" size={14} /> {site.email}
               </a>
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 flex items-center gap-2">
+                <ThemeToggle />
                 {socials.map((s) => (
                   <a
                     key={s.label}
