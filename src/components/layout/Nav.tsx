@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/primitives";
 import { ThemeToggle } from "./ThemeToggle";
+import { BrandMark } from "./BrandMark";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -17,8 +18,8 @@ function isActive(pathname: string, href: string) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("relative grid size-8 place-items-center bg-lime text-on-lime", className)} aria-hidden="true">
-      <span className="display text-[11px] font-extrabold tracking-[-0.12em]">DS</span>
+    <span className={cn("relative grid place-items-center text-ink", className)} aria-hidden="true">
+      <BrandMark className="h-7 w-auto" />
     </span>
   );
 }
@@ -99,8 +100,8 @@ export function Nav() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 pr-3 sm:pr-4">
+            <ThemeToggle />
             <div className="hidden items-center gap-2 lg:flex">
-              <ThemeToggle />
               <CopyChip short="EM" value={site.email} label="email" />
               <Avatar size={32} className="mx-1 ring-line" />
               <Link
@@ -179,7 +180,6 @@ export function Nav() {
                 <Icon name="mail" size={14} /> {site.email}
               </a>
               <div className="mt-2 flex items-center gap-2">
-                <ThemeToggle />
                 {socials.map((s) => (
                   <a
                     key={s.label}

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { THEME_KEY, type Theme } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 
 const listeners = new Set<() => void>();
@@ -38,19 +39,33 @@ const getSnapshot = (): Theme => (document.documentElement.dataset.theme === "da
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, () => "light" as Theme);
-  const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (
-    <button
-      type="button"
+    <div
+      role="group"
+      aria-label="Color theme"
       suppressHydrationWarning
-      onClick={() => apply(next, true)}
-      aria-label={`Switch to ${next} theme`}
-      title={`Switch to ${next} theme`}
-      className="label flex h-9 items-center gap-2 border-[1.5px] border-ink px-3 text-[12px] transition-colors hover:bg-ink hover:text-paper"
+      className="inline-flex h-9 shrink-0 items-stretch border-[1.5px] border-ink"
     >
-      <Icon name={theme === "dark" ? "spark" : "lamp"} size={14} suppressHydrationWarning />
-      <span className="sr-only">Toggle theme</span>
-    </button>
+      {(["light", "dark"] as const).map((mode) => {
+        const active = theme === mode;
+        return (
+          <button
+            key={mode}
+            type="button"
+            onClick={() => apply(mode, true)}
+            aria-pressed={active}
+            aria-label={`Switch to ${mode} mode`}
+            title={`Switch to ${mode} mode`}
+            className={cn(
+              "grid w-9 place-items-center transition-colors",
+              active ? "bg-ink text-paper" : "hover:bg-paper",
+            )}
+          >
+            <Icon name={mode === "light" ? "sun" : "moon"} size={15} />
+          </button>
+        );
+      })}
+    </div>
   );
 }
