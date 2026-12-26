@@ -69,28 +69,31 @@ export function Intro() {
           </Pop>
         </div>
 
-        <ul className="mx-auto mt-16 flex max-w-3xl flex-wrap justify-center gap-2 sm:mt-20">
+        <ul className="mx-auto mt-16 grid max-w-3xl grid-cols-1 gap-4 sm:mt-20 sm:grid-cols-2">
           {intro.skills.map((s, i) => {
             const a = accents[s.accent];
             return (
-              <Reveal as="li" key={s.label} delay={i * 0.08} y={16} className="flex gap-1.5">
-                <span
+              <Reveal as="li" key={s.label} delay={i * 0.06} y={12}>
+                <div
                   className={cn(
-                    "px-3 py-2 text-[clamp(1.1rem,2.6vw,1.75rem)] font-medium tracking-tight whitespace-nowrap",
-                    a.bg,
-                    a.onBg,
+                    "flex h-full flex-col justify-between gap-6 rounded-2xl border border-line bg-card p-5",
+                    "transition-[border-color,transform,box-shadow] duration-200 ease-out",
+                    "hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_6px_20px_-12px_rgb(0_0_0/0.25)]",
                   )}
                 >
-                  {s.label}
-                </span>
-                <span
-                  className={cn(
-                    "grid aspect-square place-items-center border-2 border-dashed border-ink/70 px-2",
-                    a.soft,
-                  )}
-                >
-                  <Icon name={s.icon} size={22} />
-                </span>
+                  <div className="flex items-start justify-between">
+                    <span className={cn("grid size-11 place-items-center rounded-xl", a.soft, a.text)}>
+                      <Icon name={s.icon} size={20} />
+                    </span>
+                    <span className="pt-1 font-mono text-xs tabular-nums text-ink-3">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-medium tracking-tight text-ink sm:text-xl">{s.label}</h3>
+                    <p className="mt-1 text-sm text-ink-2">{s.detail}</p>
+                  </div>
+                </div>
               </Reveal>
             );
           })}
