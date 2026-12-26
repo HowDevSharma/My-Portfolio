@@ -2,8 +2,7 @@
 
 Personal portfolio website for Dev Sharma, built with Next.js and TypeScript.
 
-**Live Site:** https://YOUR-VERCEL-URL.vercel.app
-
+**Live Site:** (https://howdevsharma.vercel.app/)
 ## Tech Stack
 
 - Next.js 16 (App Router) & React 19
