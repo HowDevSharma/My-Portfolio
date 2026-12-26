@@ -10,12 +10,10 @@ import { Ruler } from "./Ruler";
 export function CommentCard({
   author,
   body,
-  reactions,
   className,
 }: {
   author: string;
   body: string;
-  reactions?: number;
   className?: string;
 }) {
   return (
@@ -28,11 +26,6 @@ export function CommentCard({
         <div className="text-[15px] leading-snug">
           <p className="font-semibold">{author}</p>
           <p className="mt-1 text-ink-2">{body}</p>
-          {reactions ? (
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-lime-soft px-2 py-1 text-sm ring-1 ring-lime">
-              <span aria-hidden="true">DS</span> {reactions}
-            </span>
-          ) : null}
         </div>
       </div>
     </div>
@@ -92,7 +85,7 @@ export function ContactCta() {
 
       <div className="relative mt-16 sm:mt-24">
         <Pop className="relative z-10 -mb-16 ml-2 sm:-mb-20 sm:ml-10" rotate={-2}>
-          <CommentCard author={site.firstName} body={contactCta.comment} reactions={contactCta.reactions} />
+          <CommentCard author={site.firstName} body={contactCta.comment} />
         </Pop>
         <CtaPanel />
       </div>

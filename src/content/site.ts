@@ -76,10 +76,30 @@ export const home = {
       { src: "/images/workspace.jpg", caption: "the setup", alt: "Overhead view of a creative workspace" },
     ],
     skills: [
-      { label: "Visual & Brand Design", accent: "tangerine" as Accent, icon: "grid" as IconName },
-      { label: "Motion & Video", accent: "cobalt" as Accent, icon: "bolt" as IconName },
-      { label: "UI/UX Design", accent: "lilac" as Accent, icon: "blocks" as IconName },
-      { label: "Social Media Handling", accent: "lime" as Accent, icon: "compass" as IconName },
+      {
+        label: "Visual & Brand Design",
+        accent: "tangerine" as Accent,
+        icon: "pen-tool" as IconName,
+        detail: "Brand visuals, campaigns & social creatives",
+      },
+      {
+        label: "Motion & Video",
+        accent: "cobalt" as Accent,
+        icon: "clapperboard" as IconName,
+        detail: "Reels, short-form edits & motion graphics",
+      },
+      {
+        label: "UI/UX Design",
+        accent: "lilac" as Accent,
+        icon: "layout" as IconName,
+        detail: "Wireframes, user flows & responsive screens",
+      },
+      {
+        label: "Social Media Handling",
+        accent: "lime" as Accent,
+        icon: "megaphone" as IconName,
+        detail: "Content calendars, feeds & page strategy",
+      },
     ],
   },
   featured: {
@@ -189,7 +209,6 @@ export const contactCta = {
   body: "I work best with teams that need design, video and social handled in one place — clear decisions, faster production and work that supports growth.",
   comment:
     "Open to remote roles, monthly retainers and freelance projects — I reply within 48 hours.",
-  reactions: 3,
   button: "Get in touch",
 };
 
