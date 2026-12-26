@@ -34,6 +34,9 @@ export async function POST(request: Request) {
   const resendKey = process.env.RESEND_API_KEY;
   const contactToEmail = process.env.CONTACT_TO_EMAIL ?? "inform.devsharma@gmail.com";
   const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT;
+  const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || "Dev Portfolio <onboarding@resend.dev>";
+  // onboarding@resend.dev only delivers to the account owner, so auto-replies need a verified domain.
+  const hasCustomDomain = Boolean(process.env.CONTACT_FROM_EMAIL?.trim());
 
   // Option 1: Try Resend if key is configured
   if (resendKey) {
@@ -41,20 +44,24 @@ export async function POST(request: Request) {
       const { Resend } = await import("resend");
       const resend = new Resend(resendKey);
 
-      await resend.emails.send({
-        from: "contact@devsharma.studio",
+      // Resend v3+ resolves with { data, error } instead of throwing on API errors.
+      const { error } = await resend.emails.send({
+        from: fromEmail,
         to: contactToEmail,
+        ...(email ? { replyTo: email } : {}),
         subject: `New message from ${email || "anonymous"}`,
         text: `Message: ${message}\n\nEmail: ${email || "not provided"}`,
       });
+      if (error) throw new Error(`Resend rejected the notification email: ${error.message}`);
 
-      if (email) {
-        await resend.emails.send({
-          from: "contact@devsharma.studio",
+      if (email && hasCustomDomain) {
+        const { error: replyError } = await resend.emails.send({
+          from: fromEmail,
           to: email,
           subject: "Thanks for reaching out",
           text: `Thanks for your message! I've received it and will get back to you soon.\n\nYour message:\n${message}`,
         });
+        if (replyError) console.error("Resend auto-reply error:", replyError);
       }
 
       return Response.json({ ok: true });
